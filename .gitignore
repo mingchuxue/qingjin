@@ -15,3 +15,10 @@ android/qingjin/siteAssets/
 
 # 本地收集器进程锁，不入源码归档
 collector/state/.collector.lock
+
+# 匿名使用统计：数据库、凭据、部署环境永不进入站点/源码
+analytics/.env*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
