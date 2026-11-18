@@ -2,6 +2,7 @@
 (() => {
   "use strict";
 
+  const RUNTIME_BUILD = "usage-dev-sw25";
   const GAOKAO_ISO = "2027-06-07T09:00:00+08:00";
   const STORE_KEY = "qingjin-v1";
   const SUBJECT_IDS = ["chinese","math","english","physics","chemistry","biology","politics","history","geography"];
@@ -2432,7 +2433,8 @@
   function pageSettings() {
     const p = state.profile;
     return `
-      <div class="page-head"><div>${crumb([["#/","首页"],["#/settings","设置"]])}<h1 class="h1">设置 <span class="tag">1.5.2 · VC13</span></h1></div></div>
+      <div class="page-head"><div>${crumb([["#/","首页"],["#/settings","设置"]])}<h1 class="h1">设置 <span class="tag">1.5.2 · VC13 · 匿名统计开发版</span></h1></div></div>
+      <p class="muted" id="runtime-build">页面资源：${RUNTIME_BUILD} · 期望qingjin-v25 · 控制器：<span id="runtime-sw">检查中</span>（未发布）</p>
       <div class="card settings-sec">
         <h2>个人与选科</h2>
         <div class="row" style="display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center;margin-bottom:8px">
@@ -2471,7 +2473,7 @@
         </div>
       </div>
       ${aiSettingsCard()}
-      <section class="card settings-sec" id="usage-privacy" aria-label="隐私与匿名使用统计"></section>
+      <section class="card settings-sec" id="usage-privacy" aria-label="隐私与匿名使用统计"><h2>隐私与匿名使用统计</h2><p role="status">统计组件未加载，当前不采集。请联网普通刷新获取完整资源；学习记录不会清除。</p></section>
       <div class="card settings-sec">
         <h2>数据备份</h2>
         <p class="muted">进度保存在这个浏览器里。换设备或清理缓存前，请先导出。导出文件不包含 AI 的 API Key。</p>
@@ -2980,6 +2982,7 @@
 
   function bindSettings() {
     window.QingjinUsage?.mount($("#usage-privacy"));
+    window.QingjinPWA?.bindStatus(text=>{const node=$("#runtime-sw");if(node)node.textContent=text;});
     const saveProf = () => {
       state.profile.name = $("#st-name")?.value||"";
       state.profile.province = $("#st-prov")?.value||"";
@@ -3825,7 +3828,8 @@
   /* ---------- service worker ---------- */
   function registerSW(){
     if (!("serviceWorker" in navigator) || location.hostname==="appassets.androidplatform.net" || location.protocol==="file:" || nativeHttp()) return;
-    navigator.serviceWorker.register("sw.js").catch(()=>{});
+    if(window.QingjinPWA)window.QingjinPWA.register({beforeReload:saveState});
+    else navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
   }
 
   /* ---------- boot ---------- */

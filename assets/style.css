@@ -1176,3 +1176,6 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
 /* Optional usage consent: readable on narrow screens; no public counters. */
 #usage-privacy p { overflow-wrap: anywhere; }
 #usage-privacy button { white-space: normal; }
+
+.pwa-update-notice { margin: 12px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+#runtime-build { overflow-wrap: anywhere; }

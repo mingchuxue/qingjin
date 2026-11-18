@@ -1,7 +1,7 @@
 /* 本地静态预览 + OpenAI 兼容模拟接口。模拟 Key 不是真实凭据，不记录请求正文。 */
 const http=require('http'),fs=require('fs'),path=require('path'),ROOT=path.resolve(__dirname,'..');
 const port=Number(process.env.PORT||8914);
-const server=http.createServer((req,res)=>{
+function createPreviewServer(){return http.createServer((req,res)=>{
  const url=new URL(req.url,'http://localhost');
  if(req.method==='OPTIONS'){res.writeHead(204,{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type, Authorization','Access-Control-Allow-Methods':'POST, OPTIONS'});res.end();return;}
  if(req.method==='POST'&&url.pathname==='/mock/v1/chat/completions'){
@@ -27,6 +27,7 @@ const server=http.createServer((req,res)=>{
  if(pathname.split('/').some(s=>s.startsWith('.'))){res.writeHead(403);res.end();return;}
  const file=path.resolve(ROOT,'.'+pathname+(pathname.endsWith('/')?'index.html':''));
  if(!file.startsWith(ROOT+path.sep)){res.writeHead(403);res.end();return;}
- fs.readFile(file,(err,b)=>{if(err){res.writeHead(404);res.end('Not found');return;}const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8','.css':'text/css;charset=utf-8','.json':'application/json;charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.webmanifest':'application/manifest+json'};res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache'});res.end(req.method==='HEAD'?undefined:b)});
-});
-server.listen(port,process.env.HOST||'127.0.0.1',()=>console.log(`青衿 1.5.2 本地预览 http://127.0.0.1:${port}/ ; mock ${port}/mock/v1，Key: sk-qingjin-mock（仅模拟）`));
+ fs.readFile(file,(err,b)=>{if(err){res.writeHead(404);res.end('Not found');return;}const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8','.css':'text/css;charset=utf-8','.json':'application/json;charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.webmanifest':'application/manifest+json'};res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(req.method==='HEAD'?undefined:b)});
+});}
+module.exports={createPreviewServer,ROOT};
+if(require.main===module)createPreviewServer().listen(port,process.env.HOST||'127.0.0.1',()=>console.log(`青衿 1.5.2 本地预览 http://127.0.0.1:${port}/ ; mock ${port}/mock/v1，Key: sk-qingjin-mock（仅模拟）`));
