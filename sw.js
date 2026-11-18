@@ -1,5 +1,5 @@
 /* 青衿：缓存站点资源，便于再次打开和弱网使用。 */
-const VER = "qingjin-v23";
+const VER = "qingjin-v24";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -57,6 +57,8 @@ const PRECACHE = [
   "./assets/motion.js",
   "./assets/photo-core.js",
   "./assets/style.css",
+  "./assets/usage-config.js",
+  "./assets/usage.js",
   "./data/_counts.json",
   "./data/conclusions/biology.json",
   "./data/conclusions/chemistry.json",

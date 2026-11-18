@@ -2471,6 +2471,7 @@
         </div>
       </div>
       ${aiSettingsCard()}
+      <section class="card settings-sec" id="usage-privacy" aria-label="隐私与匿名使用统计"></section>
       <div class="card settings-sec">
         <h2>数据备份</h2>
         <p class="muted">进度保存在这个浏览器里。换设备或清理缓存前，请先导出。导出文件不包含 AI 的 API Key。</p>
@@ -2978,6 +2979,7 @@
   }
 
   function bindSettings() {
+    window.QingjinUsage?.mount($("#usage-privacy"));
     const saveProf = () => {
       state.profile.name = $("#st-name")?.value||"";
       state.profile.province = $("#st-prov")?.value||"";
