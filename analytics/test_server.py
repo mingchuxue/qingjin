@@ -166,4 +166,17 @@ async function summary(){const r=await fetch('http://127.0.0.1:PORTVALUE/v1/admi
             service.shutdown(); service.server_close(); worker.join()
 
 
+    def test_admin_cli_filters_untrusted_text_and_refuses_redirects(self):
+        from admin import clean_summary, NoRedirect
+        value = {'timezone': 'Asia/Shanghai', 'retentionDays': 90, 'retainedConsentingIds': 2,
+                 'daily': [{'date': '2026-11-18', 'activeIds': 1, 'usageWindows': 2}],
+                 'definition': 'untrusted-echo', 'clientId': self.client, 'token': 'mock-sensitive-output'}
+        result = json.dumps(clean_summary(value))
+        self.assertNotIn(self.client, result)
+        self.assertNotIn('untrusted-echo', result)
+        self.assertNotIn('mock-sensitive-output', result)
+        with self.assertRaises(ValueError): clean_summary({**value, 'retainedConsentingIds': True})
+        with self.assertRaises(ValueError): NoRedirect().redirect_request(None, None, None)
+
+
 if __name__ == '__main__': unittest.main()

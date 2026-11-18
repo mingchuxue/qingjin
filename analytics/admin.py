@@ -1,5 +1,6 @@
 """Private operator CLI. Token is read from environment, never URL/argv/output."""
 import json
+import datetime as dt
 import os
 import urllib.request
 from urllib.parse import urlsplit
@@ -8,6 +9,29 @@ from urllib.parse import urlsplit
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         raise ValueError('Refusing to forward admin authorization across redirects')
+
+
+
+def clean_summary(value):
+    # Only print bounded aggregate fields; never echo arbitrary server text/IDs.
+    def count(number):
+        if type(number) is not int or not 0 <= number <= 2**53 - 1:
+            raise ValueError('invalid aggregate')
+        return number
+    if not isinstance(value, dict) or value.get('timezone') != 'Asia/Shanghai' or value.get('retentionDays') != 90:
+        raise ValueError('invalid summary')
+    rows = value.get('daily')
+    if not isinstance(rows, list) or len(rows) > 90:
+        raise ValueError('invalid days')
+    daily = []
+    for row in rows:
+        day = row['date']
+        if not isinstance(day, str) or dt.date.fromisoformat(day).isoformat() != day:
+            raise ValueError('invalid date')
+        daily.append({'date': day, 'activeIds': count(row['activeIds']), 'usageWindows': count(row['usageWindows'])})
+    return {'timezone': 'Asia/Shanghai', 'retentionDays': 90,
+            'retainedConsentingIds': count(value['retainedConsentingIds']), 'daily': daily,
+            'definition': '仅同意参与者；标识不等于人数；使用时段每标识每30分钟去重。'}
 
 
 def main():
@@ -24,7 +48,7 @@ def main():
             body = response.read(1_000_001)
         if len(body) > 1_000_000:
             raise ValueError('oversized response')
-        result = json.loads(body)
+        result = clean_summary(json.loads(body))
         print(json.dumps(result, ensure_ascii=False, indent=2))
     except Exception:
         raise SystemExit('无法读取受保护汇总；请检查私密环境、网络及服务状态（不输出凭据或原始错误）') from None

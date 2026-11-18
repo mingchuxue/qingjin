@@ -62,6 +62,8 @@ class Store:
             if old and not hmac.compare_digest(old[0], fingerprint):
                 raise ValueError('hash secret does not match existing database; migration required')
             db.execute("INSERT OR IGNORE INTO metadata VALUES('secret_fingerprint',?)", (fingerprint,))
+            if db.execute("SELECT value FROM metadata WHERE key='secret_fingerprint'").fetchone()[0] != fingerprint:
+                raise ValueError('database initialized with different hash secret')
 
     @contextmanager
     def connect(self):
