@@ -1201,3 +1201,16 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
 .people-import p, #people-preview { overflow-wrap: anywhere; }
 #people-preview li { margin-block: 9px; }#people-preview .btn { margin-block: 12px; }
 @media(max-width: 760px) { .people-filters { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }.people-filters label:first-child { grid-column: 1 / -1; }.people-card { padding: 18px; }.people-meta { grid-template-columns: 1fr; gap: 5px; }.people-meta dd { margin-bottom: 12px; } }
+
+/* File selection remains a visible, focusable native control: no hidden input,
+   transparent overlay, simulated click or press animation dependency. */
+.json-file-picker { flex: 1 0 100%; min-width: 0; max-width: 100%; box-sizing: border-box; margin: 16px 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper-2); }
+.json-file-picker > label { display: block; font-weight: 600; margin-bottom: 10px; }
+.json-file-picker > input[type="file"] { display: block; position: static; opacity: 1; visibility: visible; pointer-events: auto; width: 100%; max-width: 100%; min-width: 0; min-height: 46px; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--radius-xs); padding: 5px; }
+.json-file-picker input::file-selector-button { min-height: 36px; margin-right: 8px; padding: 8px 12px; border: 0; border-radius: 5px; background: var(--teal); color: #fff; font: inherit; cursor: pointer; }
+.json-file-picker input:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.json-file-picker p { overflow-wrap: anywhere; margin-bottom: 0; font-size: .9rem; line-height: 1.7; }
+.people-paste { margin: 20px 0; border-top: 1px solid var(--line); padding-top: 16px; }
+.people-paste summary { cursor: pointer; font-weight: 600; padding-block: 10px; }
+.people-paste > label { display: block; margin-block: 12px 8px; }
+.people-paste textarea { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 180px; resize: vertical; font: .86rem/1.6 monospace; }

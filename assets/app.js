@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const RUNTIME_BUILD = "people-dev-sw26";
+  const RUNTIME_BUILD = "people-dev-sw27";
   const People = window.QingjinPeople;
   const peopleStore = People ? new People.Store(localStorage) : null;
   const GAOKAO_ISO = "2027-06-07T09:00:00+08:00";
@@ -2356,6 +2356,17 @@
     `;
   }
 
+  function nativeJsonPicker(id,label,help) {
+    return `<div class="json-file-picker"><label for="${id}">${label}</label><input type="file" id="${id}" accept="application/json,.json" aria-describedby="${id}-help ${id}-status"><p class="muted" id="${id}-help">${help}</p><p role="status" id="${id}-status">尚未选择文件。</p></div>`;
+  }
+  function filePickerFeedback(input,onRequest,onCancel) {
+    if(!input)return;
+    const status=document.getElementById(input.id+"-status");
+    // Keep the native control's default action in the original user gesture.
+    // No synthetic click, await, preventDefault, opacity overlay or route change.
+    input.addEventListener("click",()=>{input.value="";if(status)status.textContent="已触发原生文件控件，请在系统选择器中选择JSON；此提示不代表系统窗口已经弹出。";onRequest?.();});
+    input.addEventListener("cancel",()=>{if(status)status.textContent="已取消选择，未写入任何数据。";onCancel?.();});
+  }
   function localWriting() {
     try { return peopleStore?.read() || {items:[],invalid:[]}; }
     catch { return {items:[],invalid:["存储暂不可读"]}; }
@@ -2383,20 +2394,35 @@
     }
     const q=current.query||{},themes=[...new Set(list.flatMap(w=>w.tags))].sort();
     const filtered=list.filter(w=>(!q.q||[w.title,w.summary,w.author,...w.tags].join(" ").toLowerCase().includes(q.q.toLowerCase()))&&(!q.theme||w.tags.includes(q.theme))&&(!q.from||w.publishedAt>=q.from)&&(!q.to||w.publishedAt<=q.to)&&(q.fav!=="1"||(state.favorites.writing||[]).includes(w.id)));
-    return `<div class="page-head"><div>${crumb([["#/","首页"],["#/writing","作文素材"]])}<h1 class="h1">人民日报 · 作文素材</h1><p class="lead">读真实的人与事，让论据有出处。</p></div><a class="btn btn-soft btn-sm" href="#/ai/grade">AI批改我的作文</a></div><section class="card card-pad people-intro"><span class="tag">原文可溯 · 摘要非原文</span><h2>从一篇报道开始，而不是一句套话</h2><p>只收录已读官方文章的短事实索引。不提供自编故事、仿写范文或整篇搬运；报道中的结论有其时间和语境，请点击原文阅读。</p><p class="muted">内置${DATA.writing.length}篇 · 本机导入${local.items.length}篇。每日精选需导入经审核的素材包；当前不自动联网同步，也不会上传你的写作。${local.invalid.length?"部分本地素材格式异常已隔离，原始存储未删除。":""}</p></section><form id="people-filter" class="card card-pad people-filters" aria-label="筛选人民日报素材"><label>搜索标题、人物或事实<input name="q" value="${esc(q.q||"")}" placeholder="如：王承、非遗、科技"></label><label>主题<select name="theme"><option value="">全部主题</option>${themes.map(t=>`<option ${q.theme===t?"selected":""} value="${esc(t)}">${esc(t)}</option>`).join("")}</select></label><label>刊登起日<input type="date" name="from" value="${esc(q.from||"")}"></label><label>刊登止日<input type="date" name="to" value="${esc(q.to||"")}"></label><label class="people-check"><input type="checkbox" name="fav" ${q.fav==="1"?"checked":""}>仅看收藏</label><button class="btn btn-primary" type="submit">筛选</button><a class="btn btn-ghost" href="#/writing">重置</a></form><p role="status" id="people-count">找到${filtered.length}篇 · 按刊登日期由新到旧</p><div class="grid grid-2 people-list">${filtered.map(writingCard).join("")||'<p class="muted">没有匹配的素材，试试其他主题或日期。</p>'}</div><section class="card card-pad people-import" aria-labelledby="people-import-title"><h2 id="people-import-title">导入每日精选</h2><p>选择可信审核者提供的JSON素材包（最多512KB、200篇）。先预览，再确认加入本机；仅增加新素材，不覆盖学习记录、写作或旧收藏，也不覆盖已有同源文章。</p><p class="muted">只允许人民日报官方数字报主报原链。核验标记为包提供者声明，不是数字签名；App不自动联网验证，勿导入不可信包。</p><label class="btn btn-soft">选择素材包<input id="people-file" type="file" accept="application/json,.json" hidden></label> <button type="button" class="btn btn-ghost" id="people-export">导出本机新增素材包</button><div id="people-preview" aria-live="polite"></div></section>`;
+    return `<div class="page-head"><div>${crumb([["#/","首页"],["#/writing","作文素材"]])}<h1 class="h1">人民日报 · 作文素材</h1><p class="lead">读真实的人与事，让论据有出处。</p></div><a class="btn btn-soft btn-sm" href="#/ai/grade">AI批改我的作文</a></div><section class="card card-pad people-intro"><span class="tag">原文可溯 · 摘要非原文</span><h2>从一篇报道开始，而不是一句套话</h2><p>只收录已读官方文章的短事实索引。不提供自编故事、仿写范文或整篇搬运；报道中的结论有其时间和语境，请点击原文阅读。</p><p class="muted">内置${DATA.writing.length}篇 · 本机导入${local.items.length}篇。每日精选需导入经审核的素材包；当前不自动联网同步，也不会上传你的写作。${local.invalid.length?"部分本地素材格式异常已隔离，原始存储未删除。":""}</p></section><form id="people-filter" class="card card-pad people-filters" aria-label="筛选人民日报素材"><label>搜索标题、人物或事实<input name="q" value="${esc(q.q||"")}" placeholder="如：王承、非遗、科技"></label><label>主题<select name="theme"><option value="">全部主题</option>${themes.map(t=>`<option ${q.theme===t?"selected":""} value="${esc(t)}">${esc(t)}</option>`).join("")}</select></label><label>刊登起日<input type="date" name="from" value="${esc(q.from||"")}"></label><label>刊登止日<input type="date" name="to" value="${esc(q.to||"")}"></label><label class="people-check"><input type="checkbox" name="fav" ${q.fav==="1"?"checked":""}>仅看收藏</label><button class="btn btn-primary" type="submit">筛选</button><a class="btn btn-ghost" href="#/writing">重置</a></form><p role="status" id="people-count">找到${filtered.length}篇 · 按刊登日期由新到旧</p><div class="grid grid-2 people-list">${filtered.map(writingCard).join("")||'<p class="muted">没有匹配的素材，试试其他主题或日期。</p>'}</div><section class="card card-pad people-import" aria-labelledby="people-import-title"><h2 id="people-import-title">导入每日精选</h2><p>选择可信审核者提供的JSON素材包（最多512KB、200篇）。先预览，再确认加入本机；仅增加新素材，不覆盖学习记录、写作或旧收藏，也不覆盖已有同源文章。</p><p class="muted">只允许人民日报官方数字报主报原链。核验标记为包提供者声明，不是数字签名；App不自动联网验证，勿导入不可信包。</p>${nativeJsonPicker("people-file","选择素材包（浏览器原生文件控件）","请直接使用控件中的原生“选择文件”按钮；选择只会读取并预览，确认后才追加素材。若没有系统窗口，可使用粘贴JSON备用入口。")} <button type="button" class="btn btn-ghost" id="people-export">导出本机新增素材包</button><details class="people-paste" id="people-paste-panel"><summary>粘贴素材JSON（备用导入，不是学习备份恢复）</summary><label for="people-json">粘贴可信审核包的完整JSON</label><textarea id="people-json" rows="8" maxlength="524288" spellcheck="false" autocomplete="off" placeholder="粘贴kind为qingjin-people-materials的素材包JSON" aria-describedby="people-paste-help"></textarea><p class="muted" id="people-paste-help">只在本机按同一严格规则校验，最多512KB。不上传、不恢复备份；必须预览并勾选确认才会加入素材。修改粘贴内容会使旧预览失效。</p><button type="button" class="btn btn-primary" id="people-paste-preview">校验并预览粘贴内容</button> <button type="button" class="btn btn-ghost" id="people-paste-clear">清空粘贴</button></details><div id="people-preview" aria-live="polite"></div></section>`;
   }
   function bindWriting(r) {
     $("#fav-wr")?.addEventListener("click",ev=>toggleFav("writing",r.parts[1],ev.currentTarget));
     $("#people-filter")?.addEventListener("submit",ev=>{ev.preventDefault();const form=ev.currentTarget,params=new URLSearchParams();for(const name of ["q","theme","from","to"]){const value=form.elements[name].value.trim();if(value)params.set(name,value);}if(params.get("from")&&params.get("to")&&params.get("from")>params.get("to"))return toast("起日不能晚于止日");if(form.elements.fav.checked)params.set("fav","1");go("/writing?"+params.toString());});
     $("#people-export")?.addEventListener("click",()=>{try{const blob=new Blob([JSON.stringify(People.pack(peopleStore.list()),null,2)],{type:"application/json"}),link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download=`qingjin-people-${todayStr()}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);}catch{toast("素材暂不可读，未改变学习数据");}});
-    const input=$("#people-file"),slot=$("#people-preview");let generation=0;
-    input?.addEventListener("change",async()=>{const token=++generation,file=input.files?.[0];slot.replaceChildren();if(!file)return;try{
+    const input=$("#people-file"),slot=$("#people-preview"),paste=$("#people-json"),fileStatus=$("#people-file-status");let generation=0;
+    const invalidate=()=>{generation++;slot.replaceChildren();};
+    filePickerFeedback(input,invalidate,invalidate);
+    function showFailure(error,token){if(token===generation&&slot.isConnected)slot.textContent=error.message||"素材校验失败，未写入数据";}
+    function previewSource(source,origin,token){
+      const data=People.parse(source);if(token!==generation||!slot.isConnected)return;
+      const result=People.preview(allWriting(),data.items);let accepted=false;
+      slot.innerHTML=`<h3>素材包预览</h3><p class="muted">${esc(origin)}</p><p>共${data.items.length}篇；新增${result.added.length}篇，重复${result.duplicates.length}篇，内容冲突${result.conflicts.length}篇（重复及冲突不覆盖）。</p><ul>${result.added.map(w=>`<li>${esc(w.publishedAt)} · ${esc(w.title)}</li>`).join("")}</ul><label class="people-check"><input type="checkbox" id="people-confirm">我信任此包的来源审核，确认仅添加新素材</label><button type="button" class="btn btn-primary" id="people-adopt" disabled>加入本机素材</button><p role="status" id="people-import-status"></p>`;
+      const adopt=$("#people-adopt"),confirm=$("#people-confirm");
+      confirm.addEventListener("change",()=>adopt.disabled=!confirm.checked||!result.added.length);
+      adopt.addEventListener("click",()=>{if(token!==generation||!slot.isConnected||!confirm.checked||accepted)return;try{const saved=peopleStore.import(data,DATA.writing);$("#people-import-status").textContent=saved.error||`已加入${saved.saved}篇；重复和冲突未覆盖，学习记录未改变。返回素材页可查看。`;if(!saved.error){accepted=true;adopt.disabled=true;confirm.disabled=true;const back=document.createElement("a");back.href="#/writing";back.className="btn btn-soft";back.textContent="查看更新后的素材列表";back.addEventListener("click",ev=>{ev.preventDefault();route();});slot.append(back);}}catch(error){$("#people-import-status").textContent=error.message;}});
+    }
+    input?.addEventListener("change",async()=>{const token=++generation,file=input.files?.[0];slot.replaceChildren();if(!file){fileStatus.textContent="未选择文件，未写入数据。";return;}try{
       if(!/\.json$/i.test(file.name)||file.size>People.MAX_BYTES||file.size===0)throw Error("请选择不超过512KB的JSON文件");
-      const source=typeof file.text==="function"?await file.text():await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error("文件读取失败"));reader.readAsText(file);});
-      const data=People.parse(source);if(token!==generation||!slot.isConnected)return;const result=People.preview(allWriting(),data.items);
-      slot.innerHTML=`<h3>素材包预览</h3><p>共${data.items.length}篇；新增${result.added.length}篇，重复${result.duplicates.length}篇，内容冲突${result.conflicts.length}篇（重复及冲突不覆盖）。</p><ul>${result.added.map(w=>`<li>${esc(w.publishedAt)} · ${esc(w.title)}</li>`).join("")}</ul><label class="people-check"><input type="checkbox" id="people-confirm">我信任此包的来源审核，确认仅添加新素材</label><button type="button" class="btn btn-primary" id="people-adopt" disabled>加入本机素材</button><p role="status" id="people-import-status"></p>`;
-      const adopt=$("#people-adopt"),confirm=$("#people-confirm");confirm.addEventListener("change",()=>adopt.disabled=!confirm.checked||!result.added.length);adopt.addEventListener("click",()=>{if(!confirm.checked)return;try{const saved=peopleStore.import(data,DATA.writing);$("#people-import-status").textContent=saved.error||`已加入${saved.saved}篇；重复和冲突未覆盖，学习记录未改变。返回素材页可查看。`;if(!saved.error){adopt.disabled=true;confirm.disabled=true;const back=document.createElement("a");back.href="#/writing";back.className="btn btn-soft";back.textContent="查看更新后的素材列表";back.addEventListener("click",ev=>{ev.preventDefault();route();});slot.append(back);}}catch(error){$("#people-import-status").textContent=error.message;}});
-    }catch(error){if(token===generation&&slot.isConnected)slot.textContent=error.message;}finally{input.value="";}});
+      fileStatus.textContent="正在本机读取素材包，仅生成预览，不自动采纳。";
+      const source=typeof file.text==="function"?await file.text():await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error("文件读取失败，可重选或使用粘贴JSON入口"));reader.readAsText(file);});
+      if(token!==generation||!slot.isConnected)return;
+      previewSource(source,"来自文件："+file.name.slice(0,160),token);fileStatus.textContent="文件已读取并校验，请核对下方预览后再确认。";
+    }catch(error){showFailure(error,token);if(token===generation&&fileStatus.isConnected)fileStatus.textContent="文件未通过读取或校验，未写入；可重选或使用粘贴JSON。";}finally{input.value="";}});
+    paste?.addEventListener("input",()=>{invalidate();fileStatus.textContent="粘贴内容已修改，请重新校验并预览；未写入数据。";});
+    $("#people-paste-preview")?.addEventListener("click",()=>{const token=++generation;slot.replaceChildren();try{previewSource(paste.value,"来自手动粘贴JSON（本机校验）",token);}catch(error){showFailure(error,token);}});
+    $("#people-paste-clear")?.addEventListener("click",()=>{paste.value="";invalidate();fileStatus.textContent="已清空粘贴和预览；未删除素材或学习记录。";});
+
   }
 
   function pageFavorites() {
@@ -2452,7 +2478,7 @@
     const p = state.profile;
     return `
       <div class="page-head"><div>${crumb([["#/","首页"],["#/settings","设置"]])}<h1 class="h1">设置 <span class="tag">1.6.0 · VC14 · 本地验收版</span></h1></div></div>
-      <p class="muted" id="runtime-build">页面资源：${RUNTIME_BUILD} · 期望qingjin-v26 · 控制器：<span id="runtime-sw">检查中</span>（未发布）</p>
+      <p class="muted" id="runtime-build">页面资源：${RUNTIME_BUILD} · 期望qingjin-v27 · 控制器：<span id="runtime-sw">检查中</span>（未发布）</p>
       <div class="card settings-sec">
         <h2>个人与选科</h2>
         <div class="row" style="display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center;margin-bottom:8px">
@@ -2497,7 +2523,7 @@
         <p class="muted">进度保存在这个浏览器里。换设备或清理缓存前，请先导出。导出文件不包含 AI 的 API Key。</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
           <button class="btn btn-primary" id="st-export">${ic("download",16)} 导出 JSON</button>
-          <label class="btn btn-ghost">${ic("upload",16)} 导入<input type="file" id="st-import" accept="application/json" hidden></label>
+          ${nativeJsonPicker("st-import","导入学习备份（会替换学习数据）","这是学习备份恢复入口，不是每日素材导入。若只是添加人民日报精选，请到作文素材页导入；未选择文件或取消均不修改学习记录。恢复前请确认这是自己的备份，并建议先导出当前记录。") }
           <button class="btn btn-ghost" id="st-restore-last">恢复导入前快照</button>
           <button class="btn btn-danger" id="st-reset">清空学习记录</button>
         </div>
@@ -3027,6 +3053,7 @@
       $$("[data-sz]").forEach(x=>x.classList.toggle("on",x.dataset.sz===b.dataset.sz));
     }));
     $("#st-export")?.addEventListener("click", () => { exportData(); toast("已开始下载"); });
+    filePickerFeedback($("#st-import"));
     $("#st-import")?.addEventListener("change", ev => {
       const f=ev.target.files[0]; if(!f) return;
       const rd=new FileReader();
