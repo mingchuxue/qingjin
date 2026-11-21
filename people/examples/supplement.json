@@ -1,0 +1,27 @@
+{
+  "kind": "qingjin-people-materials",
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-21T23:38:27+08:00",
+  "items": [
+    {
+      "id": "pd-20261107-30189897",
+      "title": "第九届中国非物质文化遗产博览会开幕",
+      "author": "张贺",
+      "publishedAt": "2026-11-07",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202611/07/content_30189897.html",
+      "tags": [
+        "文化传承",
+        "公共文化"
+      ],
+      "summary": "报道介绍第九届中国非物质文化遗产博览会在重庆开幕，展览涉及非遗项目保护、传承人培养与非遗工坊建设等内容。活动由文化和旅游部主办。",
+      "summaryKind": "事实摘要（非原文）",
+      "fetchedAt": "2026-11-21T23:38:27+08:00",
+      "checkedAt": "2026-11-21T23:38:27+08:00",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only"
+    }
+  ]
+}

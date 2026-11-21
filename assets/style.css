@@ -1179,3 +1179,25 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
 
 .pwa-update-notice { margin: 12px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 #runtime-build { overflow-wrap: anywhere; }
+
+/* 真实报道素材：轻量阅读与清晰出处，不将摘要装作原文。 */
+.people-intro { border-inline-start: 4px solid var(--accent, #42634c); margin-bottom: 20px; }
+.people-intro h2 { margin-block: 12px; }
+.people-intro p, .people-card p, .people-summary { line-height: 1.9; }
+.people-dateline { color: var(--muted); font-size: .83rem; line-height: 1.7; }
+.people-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; }
+.people-card h3 { line-height: 1.55; margin: 0; }
+.people-card p { margin-block: 0; }
+.people-card small { margin-top: auto; }
+.people-filters { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px; align-items: end; }
+.people-filters label { display: grid; gap: 6px; min-width: 0; }
+.people-filters input, .people-filters select { width: 100%; min-width: 0; }
+.people-check { display: flex !important; align-items: center; gap: 8px; line-height: 1.7; }
+.people-check input { width: auto !important; flex: 0 0 auto; }
+.people-list { margin-bottom: 28px; }
+.people-meta { display: grid; grid-template-columns: 88px minmax(0,1fr); gap: 12px; margin-top: 24px; }
+.people-meta dt { font-weight: 600; }.people-meta dd { margin: 0; overflow-wrap: anywhere; }
+.people-article { max-width: 860px; }.people-article h2 { margin-top: 22px; }
+.people-import p, #people-preview { overflow-wrap: anywhere; }
+#people-preview li { margin-block: 9px; }#people-preview .btn { margin-block: 12px; }
+@media(max-width: 760px) { .people-filters { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }.people-filters label:first-child { grid-column: 1 / -1; }.people-card { padding: 18px; }.people-meta { grid-template-columns: 1fr; gap: 5px; }.people-meta dd { margin-bottom: 12px; } }

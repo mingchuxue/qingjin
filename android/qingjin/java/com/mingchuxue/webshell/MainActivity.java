@@ -230,7 +230,7 @@ public class MainActivity extends Activity {
                     if (imageChooser) pick.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"image/jpeg","image/png","image/webp"});
                     pick.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, false);
                     pick.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    startActivityForResult(Intent.createChooser(pick, imageChooser ? "选择题目图片" : "选择备份文件"), REQ_FILE);
+                    startActivityForResult(Intent.createChooser(pick, imageChooser ? "选择题目图片" : "选择 JSON 文件"), REQ_FILE);
                 } catch (Exception e) { clearCapture(); finishFile(null); Toast.makeText(MainActivity.this, "无法打开相机或文件选择器", Toast.LENGTH_SHORT).show(); }
                 return true;
             }

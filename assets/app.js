@@ -2,7 +2,9 @@
 (() => {
   "use strict";
 
-  const RUNTIME_BUILD = "usage-dev-sw25";
+  const RUNTIME_BUILD = "people-dev-sw26";
+  const People = window.QingjinPeople;
+  const peopleStore = People ? new People.Store(localStorage) : null;
   const GAOKAO_ISO = "2027-06-07T09:00:00+08:00";
   const STORE_KEY = "qingjin-v1";
   const SUBJECT_IDS = ["chinese","math","english","physics","chemistry","biology","politics","history","geography"];
@@ -200,7 +202,7 @@
   const save = debounce(saveState, 80);
 
   function exportData() {
-    const backupJson = JSON.stringify({ schema:2, appVersion:"1.5.2", exportedAt: new Date().toISOString(), data: state, academy:academy.store.backup(), aiPreferences:{preset:AI.cfg.preset,baseUrl:AI.cfg.baseUrl,model:AI.cfg.model,temperature:AI.cfg.temperature,timeout:AI.cfg.timeout} }, null, 2);
+    const backupJson = JSON.stringify({ schema:2, appVersion:"1.6.0", people:People?People.pack(peopleStore.list()):undefined, exportedAt: new Date().toISOString(), data: state, academy:academy.store.backup(), aiPreferences:{preset:AI.cfg.preset,baseUrl:AI.cfg.baseUrl,model:AI.cfg.model,temperature:AI.cfg.temperature,timeout:AI.cfg.timeout} }, null, 2);
     const blob = new Blob([AI.cfg.apiKey ? backupJson.split(AI.cfg.apiKey).join("[Key 已隐藏]") : backupJson], {type:"application/json"});
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -216,8 +218,10 @@
     if(src.aiQuestions)for(const q of src.aiQuestions)if(!q||!/^ai-[A-Za-z0-9-]+$/.test(q.id)||!SUBJECT_IDS.includes(q.subject)||typeof q.stem!=='string'||typeof q.answer!=='string')throw new Error('自建题目格式不正确');
     const forbid=(o)=>{if(!o||typeof o!=='object')return;for(const k of Object.keys(o)){if(['__proto__','constructor','prototype'].includes(k))throw new Error('备份含不安全字段');forbid(o[k]);}};forbid(obj);
     if (obj.academy && (!Array.isArray(obj.academy.ops)||!obj.academy.ops.every(window.QingjinCore.validOp))) throw new Error("成长记录格式有误，未覆盖原数据");
+    if(obj.people){if(!People)throw Error("素材组件未加载，未恢复备份");People.validate(obj.people);}
     // 导入前保存可恢复快照，保留 API Key 所在的独立空间。
-    localStorage.setItem("qingjin-pre-import", JSON.stringify({data:state,academy:academy.store.backup()}));
+    localStorage.setItem("qingjin-pre-import", JSON.stringify({data:state,academy:academy.store.backup(),people:People?People.pack(peopleStore.list()):undefined}));
+    if(obj.people){const accepted=peopleStore.import(obj.people,DATA.writing);if(accepted.error)throw Error(accepted.error+"；学习备份尚未覆盖");}
     if(obj.academy)academy.store.restore(obj.academy);
     state = normalizedState(src);
     ensureStudyBaseline();
@@ -289,7 +293,7 @@
   /* ---------- data ---------- */
   const DATA = {
     knowledge: {}, questions: {}, methods: {},
-    exams: [], formulas: {}, poetry: [], words: [], writing: [],
+    exams: [], formulas: {}, poetry: [], words: [], writing: [], writingRetired: [],
     ready: false,
     kpIndex: {}, qIndex: {}, mIndex: {},
     textbook: {}, conclusions: {}, clIndex: {}, secIndex: {}, kpSections: {},
@@ -312,7 +316,8 @@
     jobs.push(fetchJSON("data/formulas.json").then(d => (DATA.formulas=d)).catch(() => (DATA.formulas={})));
     jobs.push(fetchJSON("data/poetry.json").then(d => (DATA.poetry=d)).catch(() => (DATA.poetry=[])));
     jobs.push(fetchJSON("data/words.json").then(d => (DATA.words=d)).catch(() => (DATA.words=[])));
-    jobs.push(fetchJSON("data/writing.json").then(d => (DATA.writing=d)).catch(() => (DATA.writing=[])));
+    jobs.push(fetchJSON("data/writing.json").then(d => (DATA.writing=People ? People.validate(d).items : [])).catch(() => (DATA.writing=[])));
+    jobs.push(fetchJSON("data/writing-retired.json").then(d => (DATA.writingRetired=Array.isArray(d)?d:[])).catch(() => (DATA.writingRetired=[])));
     jobs.push(fetchJSON("data/textbook.json").then(d => (DATA.textbook=d||{})).catch(() => (DATA.textbook={})));
     for (const s of SUBJECT_IDS) jobs.push(fetchJSON(`data/conclusions/${s}.json`).then(d => (DATA.conclusions[s]=Array.isArray(d)?d:[])).catch(() => (DATA.conclusions[s]=[])));
     jobs.push(fetchJSON("data/exam-sources.json").then(d=>{if(d&&Array.isArray(d.resources)&&Array.isArray(d.verifiedQuestionIds))DATA.examSources={...d,resources:d.resources.filter(r=>r&&typeof r==='object')};}).catch(()=>{}));
@@ -2351,37 +2356,47 @@
     `;
   }
 
+  function localWriting() {
+    try { return peopleStore?.read() || {items:[],invalid:[]}; }
+    catch { return {items:[],invalid:["存储暂不可读"]}; }
+  }
+  function allWriting() {
+    const combined=[...(DATA.writing||[])];
+    if(People) combined.push(...People.preview(combined,localWriting().items).added);
+    return combined.sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)||a.id.localeCompare(b.id));
+  }
+  function peopleTime(value) { return new Date(Date.parse(value)+8*3600000).toISOString().slice(0,19).replace('T',' ')+'（北京时间 UTC+8）'; }
+  function writingCard(w) {
+    return `<a class="card card-hover writing-card people-card" href="#/writing/${esc(w.id)}"><div class="people-dateline">人民日报 · ${esc(w.publishedAt)}${w.edition?` · ${esc(w.edition)}版`:""}</div><h3>${esc(w.title)}</h3><div class="chip-row">${w.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><p>${esc(w.summary)}</p><small class="muted">事实摘要，非原文 · 查看来源与详情 →</small></a>`;
+  }
   function pageWriting(id) {
-    const list = DATA.writing||[];
-    if (id) {
-      const w = list.find(x=>x.id===id);
-      if (!w) return empty("没有找到这条素材","","#/writing","返回");
-      const fav = (state.favorites.writing||[]).includes(id);
-      return `
-        <div class="page-head"><div>${crumb([["#/","首页"],["#/writing","作文素材"],["#",w.title]])}
-          <h1 class="h1">${esc(w.title)}</h1>
-          <div class="theme">${esc(w.theme||"")}</div></div>
-          <button class="btn btn-ghost btn-sm fav ${fav?"on":""}" id="fav-wr">${ic("star",16)} ${fav?"已收藏":"收藏"}</button>
-        </div>
-        <div class="card card-pad prose">
-          ${(w.points||[]).map(p=>`<p>${trusted(p)}</p>`).join("")}
-          ${w.use?`<h3>可用角度</h3><p>${trusted(w.use)}</p>`:""}
-          ${w.example?`<h3>示例表述</h3><p>${trusted(w.example)}</p>`:""}
-        </div>`;
+    if(!People) return `<div class="card card-pad"><h1>人民日报作文素材</h1><p>素材组件未加载，请普通刷新获取完整资源。不影响学习记录。</p></div>`;
+    const list=allWriting(),local=localWriting();
+    if(id){
+      const w=list.find(x=>x.id===id),retired=(DATA.writingRetired||[]).find(x=>x.id===id);
+      if(!w){
+        if(retired)return `<div class="page-head"><h1 class="h1">旧素材已停用</h1><button type="button" class="btn btn-ghost fav ${(state.favorites.writing||[]).includes(id)?"on":""}" id="fav-wr">${(state.favorites.writing||[]).includes(id)?"取消旧收藏":"收藏此停用标记"}</button></div><div class="card card-pad"><p>${esc(retired.title)}</p><p>${esc(retired.reason)}</p><p>未删除你自己的作文、学习记录或收藏标识。旧自编正文不再展示，不再作为内置AI上下文。</p><a class="btn btn-primary" href="#/writing">阅读人民日报素材</a></div>`;
+        return empty("没有找到这条素材","可能尚未在本机导入对应素材包；不会删除原收藏。","#/writing","返回素材页");
+      }
+      const fav=(state.favorites.writing||[]).includes(id);
+      return `<div class="page-head"><div>${crumb([["#/","首页"],["#/writing","人民日报素材"],["#",w.title]])}<h1 class="h1">${esc(w.title)}</h1><p class="people-dateline">${esc(w.source)} · ${esc(w.publishedAt)}${w.edition?` · 第${esc(w.edition)}版`:""} · ${esc(w.author||"署名未记录")}</p></div><button type="button" class="btn btn-ghost fav ${fav?"on":""}" id="fav-wr">${ic("star",16)} ${fav?"已收藏":"收藏"}</button></div><article class="card card-pad people-article"><div class="chip-row">${w.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><h2>事实摘要 <span class="tag">非原文</span></h2><p class="people-summary">${esc(w.summary)}</p><p class="muted">这是根据已读官方报道整理的事实索引，不是原文、范文或官方授权转载。写作请回到报道核对语境，不编造对话、引语或人物细节。</p><a class="btn btn-primary" data-people-source href="${esc(w.url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">打开人民日报原文 ↗</a><dl class="people-meta"><dt>抓取时间</dt><dd>${esc(peopleTime(w.fetchedAt))}</dd><dt>来源核验</dt><dd>${esc(peopleTime(w.checkedAt))} · 核验时可访问，不保证永久有效</dd><dt>收录形式</dt><dd>仅标题、元数据、短事实摘要和官方链接；无全文及额外引文。</dd></dl><p class="muted">链接失效时可凭标题、日期与版次到官方数字报查找。数据包的核验标记是提供者声明，App未联网复核，不代表官方背书。</p></article>`;
     }
-    const themes = [...new Set(list.map(w=>w.theme||"综合"))];
-    return `
-      <div class="page-head"><div>${crumb([["#/","首页"],["#/writing","作文素材"]])}<h1 class="h1">作文素材</h1>
-      <p class="lead">按主题整理的事实与角度，用来打开思路，不要整段照搬。</p></div>
-      <a class="btn btn-soft btn-sm" href="#/ai/grade">${ic("ai",16)} AI 批改作文</a></div>
-      ${themes.map(t=>`<h2 class="h2">${esc(t)}</h2>
-        <div class="grid grid-2" style="margin-bottom:16px">
-          ${list.filter(w=>(w.theme||"综合")===t).map(w=>`<a class="card card-hover writing-card" href="#/writing/${w.id}">
-            <div class="theme">${esc(w.theme)}</div><h3>${esc(w.title)}</h3>
-            <p class="muted">${esc(stripHtml(w.points?.[0]||"").slice(0,60))}…</p>
-          </a>`).join("")}
-        </div>`).join("")||empty("素材准备中","","#/","返回")}
-    `;
+    const q=current.query||{},themes=[...new Set(list.flatMap(w=>w.tags))].sort();
+    const filtered=list.filter(w=>(!q.q||[w.title,w.summary,w.author,...w.tags].join(" ").toLowerCase().includes(q.q.toLowerCase()))&&(!q.theme||w.tags.includes(q.theme))&&(!q.from||w.publishedAt>=q.from)&&(!q.to||w.publishedAt<=q.to)&&(q.fav!=="1"||(state.favorites.writing||[]).includes(w.id)));
+    return `<div class="page-head"><div>${crumb([["#/","首页"],["#/writing","作文素材"]])}<h1 class="h1">人民日报 · 作文素材</h1><p class="lead">读真实的人与事，让论据有出处。</p></div><a class="btn btn-soft btn-sm" href="#/ai/grade">AI批改我的作文</a></div><section class="card card-pad people-intro"><span class="tag">原文可溯 · 摘要非原文</span><h2>从一篇报道开始，而不是一句套话</h2><p>只收录已读官方文章的短事实索引。不提供自编故事、仿写范文或整篇搬运；报道中的结论有其时间和语境，请点击原文阅读。</p><p class="muted">内置${DATA.writing.length}篇 · 本机导入${local.items.length}篇。每日精选需导入经审核的素材包；当前不自动联网同步，也不会上传你的写作。${local.invalid.length?"部分本地素材格式异常已隔离，原始存储未删除。":""}</p></section><form id="people-filter" class="card card-pad people-filters" aria-label="筛选人民日报素材"><label>搜索标题、人物或事实<input name="q" value="${esc(q.q||"")}" placeholder="如：王承、非遗、科技"></label><label>主题<select name="theme"><option value="">全部主题</option>${themes.map(t=>`<option ${q.theme===t?"selected":""} value="${esc(t)}">${esc(t)}</option>`).join("")}</select></label><label>刊登起日<input type="date" name="from" value="${esc(q.from||"")}"></label><label>刊登止日<input type="date" name="to" value="${esc(q.to||"")}"></label><label class="people-check"><input type="checkbox" name="fav" ${q.fav==="1"?"checked":""}>仅看收藏</label><button class="btn btn-primary" type="submit">筛选</button><a class="btn btn-ghost" href="#/writing">重置</a></form><p role="status" id="people-count">找到${filtered.length}篇 · 按刊登日期由新到旧</p><div class="grid grid-2 people-list">${filtered.map(writingCard).join("")||'<p class="muted">没有匹配的素材，试试其他主题或日期。</p>'}</div><section class="card card-pad people-import" aria-labelledby="people-import-title"><h2 id="people-import-title">导入每日精选</h2><p>选择可信审核者提供的JSON素材包（最多512KB、200篇）。先预览，再确认加入本机；仅增加新素材，不覆盖学习记录、写作或旧收藏，也不覆盖已有同源文章。</p><p class="muted">只允许人民日报官方数字报主报原链。核验标记为包提供者声明，不是数字签名；App不自动联网验证，勿导入不可信包。</p><label class="btn btn-soft">选择素材包<input id="people-file" type="file" accept="application/json,.json" hidden></label> <button type="button" class="btn btn-ghost" id="people-export">导出本机新增素材包</button><div id="people-preview" aria-live="polite"></div></section>`;
+  }
+  function bindWriting(r) {
+    $("#fav-wr")?.addEventListener("click",ev=>toggleFav("writing",r.parts[1],ev.currentTarget));
+    $("#people-filter")?.addEventListener("submit",ev=>{ev.preventDefault();const form=ev.currentTarget,params=new URLSearchParams();for(const name of ["q","theme","from","to"]){const value=form.elements[name].value.trim();if(value)params.set(name,value);}if(params.get("from")&&params.get("to")&&params.get("from")>params.get("to"))return toast("起日不能晚于止日");if(form.elements.fav.checked)params.set("fav","1");go("/writing?"+params.toString());});
+    $("#people-export")?.addEventListener("click",()=>{try{const blob=new Blob([JSON.stringify(People.pack(peopleStore.list()),null,2)],{type:"application/json"}),link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download=`qingjin-people-${todayStr()}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);}catch{toast("素材暂不可读，未改变学习数据");}});
+    const input=$("#people-file"),slot=$("#people-preview");let generation=0;
+    input?.addEventListener("change",async()=>{const token=++generation,file=input.files?.[0];slot.replaceChildren();if(!file)return;try{
+      if(!/\.json$/i.test(file.name)||file.size>People.MAX_BYTES||file.size===0)throw Error("请选择不超过512KB的JSON文件");
+      const source=typeof file.text==="function"?await file.text():await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error("文件读取失败"));reader.readAsText(file);});
+      const data=People.parse(source);if(token!==generation||!slot.isConnected)return;const result=People.preview(allWriting(),data.items);
+      slot.innerHTML=`<h3>素材包预览</h3><p>共${data.items.length}篇；新增${result.added.length}篇，重复${result.duplicates.length}篇，内容冲突${result.conflicts.length}篇（重复及冲突不覆盖）。</p><ul>${result.added.map(w=>`<li>${esc(w.publishedAt)} · ${esc(w.title)}</li>`).join("")}</ul><label class="people-check"><input type="checkbox" id="people-confirm">我信任此包的来源审核，确认仅添加新素材</label><button type="button" class="btn btn-primary" id="people-adopt" disabled>加入本机素材</button><p role="status" id="people-import-status"></p>`;
+      const adopt=$("#people-adopt"),confirm=$("#people-confirm");confirm.addEventListener("change",()=>adopt.disabled=!confirm.checked||!result.added.length);adopt.addEventListener("click",()=>{if(!confirm.checked)return;try{const saved=peopleStore.import(data,DATA.writing);$("#people-import-status").textContent=saved.error||`已加入${saved.saved}篇；重复和冲突未覆盖，学习记录未改变。返回素材页可查看。`;if(!saved.error){adopt.disabled=true;confirm.disabled=true;const back=document.createElement("a");back.href="#/writing";back.className="btn btn-soft";back.textContent="查看更新后的素材列表";back.addEventListener("click",ev=>{ev.preventDefault();route();});slot.append(back);}}catch(error){$("#people-import-status").textContent=error.message;}});
+    }catch(error){if(token===generation&&slot.isConnected)slot.textContent=error.message;}finally{input.value="";}});
   }
 
   function pageFavorites() {
@@ -2389,6 +2404,7 @@
     const fq = (state.favorites.questions||[]).map(id=>DATA.qIndex[id]).filter(Boolean);
     const fm = (state.favorites.methods||[]).map(id=>DATA.mIndex[id]).filter(Boolean);
     const fc = (state.favorites.conclusions||[]).map(id=>DATA.clIndex[id]).filter(Boolean);
+    const fw = byId(allWriting());
     return `
       <div class="page-head"><div>${crumb([["#/","首页"],["#/favorites","收藏"]])}<h1 class="h1">收藏</h1></div></div>
       <h2 class="h2">二级结论</h2>
@@ -2397,6 +2413,8 @@
       ${fk.length?fk.map(k=>kpCard(k)).join(""):"<p class='muted'>还没有收藏的知识点。</p>"}
       <h2 class="h2">方法</h2>
       ${fm.length?`<div class="grid grid-2">${fm.map(m=>`<a class="card card-hover method-card" href="#/methods/${m.subject}/${m.id}"><h3>${esc(m.name)}</h3><p>${esc(m.when)}</p></a>`).join("")}</div>`:"<p class='muted'>还没有收藏的方法。</p>"}
+      <h2 class="h2">人民日报素材与旧收藏</h2>
+      <div class="grid grid-2">${(state.favorites.writing||[]).map(id=>{const w=fw[id],old=(DATA.writingRetired||[]).find(item=>item.id===id);return w?writingCard(w):`<a class="card card-pad" href="#/writing/${encodeURIComponent(id)}">${esc(old?.title||id)} · ${old?"旧自编素材已停用":"待导入对应素材包"}</a>`;}).join("")||'<p class="muted">尚未收藏人民日报素材。</p>'}</div>
       <h2 class="h2">题目</h2>
       ${fq.length?fq.map(q=>`<a class="card card-pad" href="#/practice/setup?mode=one&qid=${q.id}" style="display:block;margin-bottom:8px">${tagType(q.type)} ${esc(stripHtml(q.stem).slice(0,80))}…</a>`).join(""):"<p class='muted'>还没有收藏的题目。</p>"}
     `;
@@ -2433,8 +2451,8 @@
   function pageSettings() {
     const p = state.profile;
     return `
-      <div class="page-head"><div>${crumb([["#/","首页"],["#/settings","设置"]])}<h1 class="h1">设置 <span class="tag">1.5.2 · VC13 · 匿名统计开发版</span></h1></div></div>
-      <p class="muted" id="runtime-build">页面资源：${RUNTIME_BUILD} · 期望qingjin-v25 · 控制器：<span id="runtime-sw">检查中</span>（未发布）</p>
+      <div class="page-head"><div>${crumb([["#/","首页"],["#/settings","设置"]])}<h1 class="h1">设置 <span class="tag">1.6.0 · VC14 · 本地验收版</span></h1></div></div>
+      <p class="muted" id="runtime-build">页面资源：${RUNTIME_BUILD} · 期望qingjin-v26 · 控制器：<span id="runtime-sw">检查中</span>（未发布）</p>
       <div class="card settings-sec">
         <h2>个人与选科</h2>
         <div class="row" style="display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center;margin-bottom:8px">
@@ -2551,9 +2569,7 @@
     if (p==="ai") bindAI(r);
     if (p==="settings") { bindAISettings(); if (r.query.ai==="1") setTimeout(() => $("#ai-settings")?.scrollIntoView({ block:"start" }), 30); }
     if (p==="words") bindWords();
-    if (p==="writing") {
-      $("#fav-wr")?.addEventListener("click", ev => toggleFav("writing", r.parts[1], ev.currentTarget));
-    }
+    if (p==="writing") bindWriting(r);
     if (p==="settings") bindSettings();
     if (p==="practice" && r.parts[1]==="setup") bindSetup(r.query);
   }
@@ -3421,7 +3437,7 @@
       loadSession(); const q = session && DATA.qIndex[session.items[session.idx]];
       if (q) { const done = !!session.answers[q.id]; return { label:"当前题目", text: qText(q, done) + (done ? "" : "\n（我还没做完这道题，请先给提示和思路，不要直接给出最终答案。）") }; }
     }
-    if (a==="writing" && p[1]) { const w = (DATA.writing||[]).find(x=>x.id===p[1]); if (w) return { label:"作文素材 · "+w.title, text:`【作文素材】${w.title}（${w.theme||""}）\n${(w.points||[]).map(plain).join("\n")}` }; }
+    if (a==="writing" && p[1]) { const w = allWriting().find(x=>x.id===p[1]); if (w) return { label:"人民日报素材 · "+w.title, text:`【人民日报事实摘要，非原文】${w.title}\n${w.publishedAt} ${w.url}\n${w.summary}\n未提供原文全文；不得编造引语或额外人物细节。` }; }
     return null;
   }
   function studyContext() {
@@ -3578,7 +3594,7 @@
   function photoCancel(){PHOTO.revision++;if(PHOTO.ctrl)PHOTO.ctrl.abort();PHOTO.ctrl=null;PHOTO.busy=false;}
   function photoRefresh(){if(current.parts[0]==='ai'&&current.parts[1]==='photo')route();}
   function pagePhoto(){const v=AI.cfg.vision||{},cfg=photoVision(),cap=window.QingjinPhoto.capability(cfg);let dest='未配置';try{dest=new URL(cfg.baseUrl).host}catch{}
-    return `<div class="page-head"><div>${crumb([['#/','首页'],['#/ai','AI导师']])}<h1 class="h1">拍照 · AI识题解答 <span class="tag">1.5.2</span></h1><p class="muted">读清题目，再拆解思路。不提供联网题库命中或真题来源。</p></div><a href="#/settings?ai=1" class="btn btn-soft">模型设置</a></div>
+    return `<div class="page-head"><div>${crumb([['#/','首页'],['#/ai','AI导师']])}<h1 class="h1">拍照 · AI识题解答 <span class="tag">1.6.0</span></h1><p class="muted">读清题目，再拆解思路。不提供联网题库命中或真题来源。</p></div><a href="#/settings?ai=1" class="btn btn-soft">模型设置</a></div>
     <p id="photo-status" class="photo-status" role="status" aria-live="polite">${esc(PHOTO.busy?'正在处理，可取消…':PHOTO.status)}</p><div class="photo-layout"><div><section class="card photo-step"><div class="photo-step-title"><span>01</span><h2>把题目带进来</h2></div><p class="muted">拍一题，尽量拍清公式与图形。JPEG / PNG / WebP，原图≤12MB / 4000万像素；自动压至最长1600px、≤1.8MB并重新编码去除EXIF。图片不会进入学习备份或聊天记录，刷新后页面不保留。安卓选择器使用私有临时缓存，压缩完成即清理原文件，异常遗留在退出/下次启动清理。</p>
     <div class="photo-actions"><label class="btn btn-primary photo-file">拍照<input id="photo-camera" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" ${PHOTO.busy?'disabled':''}></label><label class="btn btn-soft photo-file">相册 / 选择图片<input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp" ${PHOTO.busy?'disabled':''}></label><button class="btn btn-ghost" id="photo-remove" ${PHOTO.image?'':'disabled'}>删除图片</button></div><p class="muted">重新选图会清除本页旧识别与解答；也可不选图，直接在下方输入题目。</p>
     ${PHOTO.image?`<div class="photo-preview"><img src="${PHOTO.image.data}" alt="待识别题目预览"><span>${PHOTO.image.width} × ${PHOTO.image.height} · ${Math.ceil(PHOTO.image.bytes/1024)}KB · 仅本机暂存</span></div><div class="photo-actions"><button class="btn btn-soft" id="photo-rotate" ${PHOTO.busy?'disabled':''}>顺时针旋转90°</button><details><summary>裁掉多余边缘</summary><div class="photo-crop">${[['left','左'],['top','上'],['right','右'],['bottom','下']].map(([id,name])=>`<label>${name}侧 %<input class="field" id="photo-crop-${id}" type="number" min="0" max="45" value="0"></label>`).join('')}</div><button class="btn btn-soft" id="photo-crop" ${PHOTO.busy?'disabled':''}>应用裁剪</button><p class="muted">各边0–45%，依预览逐步裁剪；误裁请重选原图。</p></details></div>`:`<div class="photo-placeholder" aria-label="未选择图片"><b>让镜头成为草稿纸的入口</b><span>图片只在此页临时保存 · 不自动上传</span></div>`}

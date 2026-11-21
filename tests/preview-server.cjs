@@ -30,4 +30,4 @@ function createPreviewServer(){return http.createServer((req,res)=>{
  fs.readFile(file,(err,b)=>{if(err){res.writeHead(404);res.end('Not found');return;}const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8','.css':'text/css;charset=utf-8','.json':'application/json;charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.webmanifest':'application/manifest+json'};res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(req.method==='HEAD'?undefined:b)});
 });}
 module.exports={createPreviewServer,ROOT};
-if(require.main===module)createPreviewServer().listen(port,process.env.HOST||'127.0.0.1',()=>console.log(`青衿 1.5.2 本地预览 http://127.0.0.1:${port}/ ; mock ${port}/mock/v1，Key: sk-qingjin-mock（仅模拟）`));
+if(require.main===module)createPreviewServer().listen(port,process.env.HOST||'127.0.0.1',()=>console.log(`青衿 1.6.0 本地预览 http://127.0.0.1:${port}/ ; mock ${port}/mock/v1，Key: sk-qingjin-mock（仅模拟）`));
