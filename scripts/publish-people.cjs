@@ -21,6 +21,7 @@ const log=(...x)=>console.error('['+new Date().toISOString()+']',...x);
 const sha256=b=>crypto.createHash('sha256').update(b).digest('hex');
 function run(cmd,args,opts={}){const r=cp.spawnSync(cmd,args,{encoding:'utf8',maxBuffer:64*1024*1024,...opts});if(r.error)throw new Fail(`${cmd} 无法执行：${r.error.message}`);if(r.status!==0&&!opts.allowFail)throw new Fail(`${cmd} ${args.join(' ')} 失败(${r.status})：${(r.stderr||r.stdout||'').trim().slice(-800)}`);return r;}
 function git(cwd,...args){return run('git',args,{cwd}).stdout.trim();}
+function dirty(cwd){return run('git',['status','--porcelain','--untracked-files=all'],{cwd}).stdout.split('\n').filter(Boolean).map(l=>l.slice(3));}
 function atomicWrite(file,text){const tmp=file+'.tmp-'+process.pid;fs.writeFileSync(tmp,text);fs.renameSync(tmp,file);}
 function readJson(file,fallback){if(!fs.existsSync(file)){if(fallback!==undefined)return fallback;throw new Fail('缺少文件：'+file);}try{return JSON.parse(fs.readFileSync(file,'utf8'));}catch(e){throw new Fail(`JSON无法解析：${file}（${e.message}）`);}}
 function plainFile(file){const st=fs.lstatSync(file);if(!st.isFile()||st.isSymbolicLink())throw new Fail('只接受普通文件，拒绝符号链接：'+file);return st;}
@@ -68,7 +69,7 @@ async function main(){
  try{lockFd=fs.openSync(lockFile,'wx');fs.writeSync(lockFd,String(process.pid));}catch{
   const old=+fs.readFileSync(lockFile,'utf8')||0;let alive=false;try{process.kill(old,0);alive=old>0;}catch{}
   if(alive)throw new Fail('另一个发布进程正在运行（pid '+old+'）');fs.unlinkSync(lockFile);lockFd=fs.openSync(lockFile,'wx');fs.writeSync(lockFd,String(process.pid));}
- let work;
+
  try{return await publish(opts,stateDir);}
  finally{try{fs.closeSync(lockFd);fs.unlinkSync(lockFile);}catch{}}
 }
@@ -111,19 +112,19 @@ async function publish(opts,stateDir){
   const text=liveText(merged,bjNow());fs.mkdirSync(path.dirname(liveFile),{recursive:true});fs.writeFileSync(liveFile,text);
   const sha=sha256(text);
   // 只允许改素材数据文件
-  const changed=git(clone,'status','--porcelain','--untracked-files=all').split('\n').filter(Boolean).map(l=>l.slice(3));
+  const changed=dirty(clone);
   if(changed.length!==1||changed[0]!==LIVE_REL)throw new Fail('检测到素材数据以外的改动：'+changed.join(', '));
   if(/keystore|storePassword|keyPassword|local\.properties|BEGIN [A-Z ]*PRIVATE KEY|sk-[A-Za-z0-9]{16,}/i.test(text))throw new Fail('素材数据疑含密钥/签名相关字样，拒绝提交');
   // SW缓存：线上素材不在预缓存里；确认重新生成预缓存清单后sw.js不变，否则说明改了预缓存资源，拒绝自动发布。
   run('node',['tests/update-precache.cjs'],{cwd:clone});
-  const after=git(clone,'status','--porcelain','--untracked-files=all').split('\n').filter(Boolean).map(l=>l.slice(3));
+  const after=dirty(clone);
   if(after.length!==1||after[0]!==LIVE_REL)throw new Fail('预缓存清单会因本次改动变化（'+after.join(', ')+'），超出仅素材数据范围，拒绝自动发布');
   if(!opts.skipTests){
    const nm=path.join(opts.devTree,'node_modules');if(!fs.existsSync(nm))throw new Fail('开发树缺少node_modules，无法跑测试（先在开发树执行 npm ci）');
    fs.symlinkSync(nm,path.join(clone,'node_modules'),'dir');
    log('运行回归测试…');const t=run('npm',['test','--silent'],{cwd:clone,allowFail:true});if(t.status!==0)throw new Fail('回归测试失败，未发布：'+(t.stdout+t.stderr).split('\n').filter(l=>/✖|not ok|fail/.test(l)).slice(0,8).join(' | '));
    // 用真实前端校验器再验一次合并后的文件，且确认内置数据未被改动
-   if(git(clone,'status','--porcelain','--untracked-files=all').split('\n').filter(l=>l&&!l.includes('node_modules')).length!==1)throw new Fail('测试后工作区出现额外改动');
+   if(dirty(clone).filter(l=>l!=='node_modules').length!==1)throw new Fail('测试后工作区出现额外改动');
   }
   const ids=added.map(i=>i.id);
   if(opts.dryRun)return {status:'dry-run',...summarize({total:merged.length,liveSha256:sha,wouldAdd:ids})};
