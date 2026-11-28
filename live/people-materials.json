@@ -1,8 +1,71 @@
 {
   "kind": "qingjin-people-materials",
   "schemaVersion": 1,
-  "generatedAt": "2026-11-28T11:41:29+08:00",
+  "generatedAt": "2026-11-29T07:53:48+08:00",
   "items": [
+    {
+      "id": "pd-20261129-30193723",
+      "title": "匠心护非遗 文脉续新篇",
+      "author": "耿磊 何思琦",
+      "publishedAt": "2026-11-29",
+      "edition": "04",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202611/29/content_30193723.html",
+      "tags": [
+        "非遗传承",
+        "文化保护",
+        "工匠精神"
+      ],
+      "summary": "报道梳理中国非物质文化遗产保护进展，并记述多位传承人的实践。赫哲族伊玛堪国家级代表性传承人吴宝臣参与保护，该项目于2025年12月11日由急需保护名录转入人类非物质文化遗产代表作名录。花鼓灯传承人金明用十余年记录近万首灯歌等资料，并开设少儿公益培训。文中还提到全国认定非遗代表性项目10万余项、各级传承人9万余名，以及1.49万家非遗工坊带动就业增收。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-11-29T07:53:08+08:00",
+      "checkedAt": "2026-11-29T07:53:08+08:00"
+    },
+    {
+      "id": "pd-20261129-30193724",
+      "title": "这处文化遗产成了“文化种子”（文化中国行·人文观察·申遗成功之后⑤）",
+      "author": "焦思雨",
+      "publishedAt": "2026-11-29",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202611/29/content_30193724.html",
+      "tags": [
+        "世界遗产",
+        "文化传承",
+        "校园教育"
+      ],
+      "summary": "报道介绍西夏陵于2025年7月11日列入《世界遗产名录》，成为中国第60项世界遗产后的保护与利用。该遗产以夯土遗址为主，已建立监测体系，2026年7月《银川市西夏陵世界文化遗产保护条例》施行。银川阅海湾高级中学高二学生马已程在博物馆“种子计划”进校课后，重新认识家门口的遗产。当地还组建遗产守护人志愿者队伍，并在多地巡展。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-11-29T07:53:08+08:00",
+      "checkedAt": "2026-11-29T07:53:08+08:00"
+    },
+    {
+      "id": "pd-20261129-30193726",
+      "title": "剪出来的“草原之花”（传承）",
+      "author": "李祉瑶",
+      "publishedAt": "2026-11-29",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202611/29/content_30193726.html",
+      "tags": [
+        "非遗传承",
+        "民间工艺",
+        "文化保护"
+      ],
+      "summary": "报道介绍中国剪纸（和林格尔剪纸）国家级代表性传承人段建珺的抢救与传承工作。该剪纸多由当地农牧民劳动妇女世代传承，上世纪80年代曾因习俗式微面临失传。段建珺1978年开始学习剪纸，1998年7月发起成立和林格尔剪纸学会，已抢救原生态剪纸遗存10余万件、培养传承人5300余名，并开展口述史记录。该项目2009年列入人类非物质文化遗产代表作名录。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-11-29T07:53:08+08:00",
+      "checkedAt": "2026-11-29T07:53:08+08:00"
+    },
     {
       "id": "pd-20261128-30193514",
       "title": "这本生命“天书”有什么奥妙（院士讲科普）",
