@@ -2,10 +2,10 @@ const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('fs
 const {worker,root}=require('./sw-support.cjs');
 test('PWA校验完整快照后切换，升级仅清青衿缓存，不删学习记录或其他App',async()=>{
  const w=worker();await w.caches.open('qingjin-v23');await w.caches.open('qingjin-v24');await w.caches.open('qingjin-v25');await w.caches.open('other-app-v1');
- await w.lifecycle('install');a.equal(w.skipped,1);const current=(await w.caches.keys()).find(key=>/^qingjin-v27-[a-f0-9]{12}$/.test(key));a.ok(current);
+ await w.lifecycle('install');a.equal(w.skipped,1);const current=(await w.caches.keys()).find(key=>/^qingjin-v28-[a-f0-9]{12}$/.test(key));a.ok(current);
  const walk=dir=>fs.readdirSync(path.join(root,dir),{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(dir+'/'+e.name):[dir+'/'+e.name]);
  for(const relative of ['assets/usage.js','assets/usage-config.js','assets/pwa-updates.js',...walk('data').filter(f=>f.endsWith('.json')),...walk('assets/katex').filter(f=>f.endsWith('.woff2'))])a.ok(w.cached.includes(new URL(relative,w.scope).href),relative);
- await w.lifecycle('activate');a.deepEqual((await w.caches.keys()).sort(),[current,'other-app-v1'].sort());a.equal(w.claimed,1);a.equal(w.messages.length,1);a.match(await(await w.request('./')).text(),/assets\/usage.js/);a.match(await(await w.request('assets\/app.js')).text(),/people-dev-sw27/);
+ await w.lifecycle('activate');a.deepEqual((await w.caches.keys()).sort(),[current,'other-app-v1'].sort());a.equal(w.claimed,1);a.equal(w.messages.length,1);a.match(await(await w.request('./')).text(),/assets\/usage.js/);a.match(await(await w.request('assets\/app.js')).text(),/people-live-sw28/);
 });
 test('快照命中不做逐文件后台刷新；离线完整可用，POST/跨域/管理接口不缓存',async()=>{
  const w=worker();await w.lifecycle('install');const before=w.requests.length,expected=fs.readFileSync(path.join(root,'assets/app.js'),'utf8');

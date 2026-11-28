@@ -68,3 +68,10 @@
 - 保留SW完整SHA256快照升级策略，统计仍未配置、默认不采集；不清浏览器学习数据。
 
 1.6.0本地文件入口补修：素材与备份改用显式label关联的可见原生file input，不依赖隐藏控件或模拟点击；素材另有粘贴JSON同规则预览确认追加。版本仍VC14，SW27，尚待系统选择器/视觉/真机复验。
+
+## 1.6.1 人民日报素材在线更新（VC15，SW28）
+
+- APK仍是内置网页资源（appassets），不是加载线上Pages。1.6.1起App/网页在联网时只读取 `https://mingchuxue.github.io/qingjin/live/people-materials.json`（与手动导入包同一严格schema，上限600篇/1MB），失败时依次回退到上次本机缓存、内置8篇；不上传写作或学习记录；素材页可关闭联网更新。
+- 该文件**不在**SW预缓存清单内，每日更新不需要改SW缓存版本，也不需要重新打APK。
+- 上线用 `tools/publish-people.sh`（实际脚本 `scripts/publish-people.cjs`）：校验ready包→合并去重→在origin/main临时克隆里跑测试→普通commit/push→轮询线上哈希→记录 `state/published.json`。只改 `live/people-materials.json`。
+- 每篇仍只含标题/署名/刊登日期/版次/官方原链/主题和≤180字中性事实摘要（非原文）；摘要里引号内原文累计≤80字；不含全文。权利声明仍是 `link-and-summary-only`，不代表获官方转载授权。

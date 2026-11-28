@@ -6,7 +6,7 @@
 
 不转载全文、图片、范文或长引文；本格式**不允许正文/引文字段**。只保留标题、署名、刊登日期、版次、官方原链、主题与≤180字中性事实摘要。摘要明确非原文；报道中的事实只核对到源文，不意味着独立调查或获得转载授权。
 
-日常routine由父级单独配置，本代码没有设置定时任务。App没有生产同步端点，未接入统计后端；不能把本机端口/隧道当线上同步服务。当前是“每日收集至inbox，经审核生成包，用户在App选择导入”，不是已发布站点每天自动更新。
+日常routine由父级单独配置，本代码没有设置定时任务。1.6.1起经审核的ready包由 `tools/publish-people.sh` 自动合并进Pages上的 `live/people-materials.json`，App联网时读取（失败回退缓存/内置），仍可手动导入。统计后端仍未接入。
 
 ## 固定外部inbox（routine首先读此文档）
 
@@ -83,3 +83,16 @@ node /workspace/qingjin/people/inbox.cjs prepare /workspace/qingjin-people-inbox
 - 题库与素材完全隔离；独立收藏仍使用原`favorites.writing`，旧ID保留为停用标记。学习备份包含本机新增素材包；恢复旧备份不会清除独立素材，恢复新备份也只追加。
 - 本地pack的审核标志是**未签名提供者声明**，App不联网复核真假/可达性。用户应只信任可信来源包；官方域名不等于内容已经获官方授权。
 - 当前不支持自动远程更新/删除/内容替换。未来全站每日自动同步需要固定HTTPS托管、内容审核/版权/发布授权；另行设计，不能宣称已上线。
+
+## 自动上线（1.6.1起）
+
+```sh
+/workspace/qingjin/tools/publish-people.sh            # 上线ready/里尚未上线的包
+/workspace/qingjin/tools/publish-people.sh --dry-run  # 只校验+合并+测试，不commit/push
+```
+
+- 未上线判定：`state/published.json` 按ready包文件SHA256记录，幂等。每个包须通过 `QingjinPeople.validate`、逐篇存在完整 `reviewed/*.review.json` 核验记录、文件名哈希与内容一致、来源仅 `paper.people.com.cn` 人民日报文章原链、摘要引号内原文累计≤80字。
+- 按文章ID/规范链接/标题+刊登日合并去重；已存在但内容不同的条目保留旧文并报告“冲突跳过”。
+- 全程在origin/main的临时克隆里进行；失败即丢弃，不推送、不记录。push为普通push，被拒绝即失败，不强推。
+- 输出：stdout最后一行JSON；退出码0=成功/无新包，1=失败未发布，3=已推送但线上暂未核验到（重跑会补核验，不重复提交）。
+- 上线条目为只读索引，不会因收到异议自动撤回已缓存到用户设备的数据；需要撤回时修改线上文件，用户端下次联网覆盖列表，但已手动导入本机的条目保留。

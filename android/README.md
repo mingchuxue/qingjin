@@ -9,3 +9,5 @@
 相机委托系统ACTION_IMAGE_CAPTURE，URI只授予单个随机缓存文件；不申请CAMERA/图库/存储权限。Provider exported=false，仅私有cache允许的扩展名，验证canonical path。正常退出/下次启动清理缓存。文件选择器复制用户授权的contentURI至私有受限URI后再交WebView。旧学习JSON导入保留。
 
 尚需实际真机验证厂商相机和WebView行为。源码静态测试与成功编译不替代真机测试。
+
+1.6.1（VC15）：WebView仍加载内置assets；网页层联网读取Pages上的 `live/people-materials.json` 更新人民日报素材，失败回退缓存/内置。该文件不随APK打包，每日更新无需重新打包。

@@ -1,5 +1,5 @@
 /* 青衿：缓存站点资源，便于再次打开和弱网使用。 */
-const VER = "qingjin-v27";
+const VER = "qingjin-v28";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -118,7 +118,7 @@ const DIGESTS = {
   "./assets/academy-core.js": "388792fb7d73ca5c7bb42443021eb2e7318e6ca1a7e511339e355f0ee09f2048",
   "./assets/academy-ui.js": "61973faa0709242fcb93abbbb31c1548d54c0ddc1a7f84e27d6502e2abbf7d54",
   "./assets/academy.css": "3ea5b7d081da3e5315534e72fc943912f306199d7038e24b11990268d3231386",
-  "./assets/app.js": "a785c4731bbd6290bf189fb5bd9ecd5526f4d12b2d0f40f08c9a9c7e8f4e9049",
+  "./assets/app.js": "b0ef98ef215e5132631edfa60ba5445acf44fb97cbda984743d4ea401a5243e0",
   "./assets/katex/contrib/auto-render.min.js": "bb53eb953394531aae36fdd537065c4244eb8542901a3ce914601d932675b8ac",
   "./assets/katex/contrib/mhchem.min.js": "9f87e5e9c384a160472d0045035a8641f6013358eddb3ece708634a50f946a40",
   "./assets/katex/fonts/KaTeX_AMS-Regular.woff": "30da91e84c893f875e252689faebdc590b2871145e8adc7f9a9d4dbd8ce0b251",
@@ -165,7 +165,7 @@ const DIGESTS = {
   "./assets/katex/katex.min.js": "863811e2baa0849c77bc92d26d44f4d0a4843c2a8ab52c462017dea57316e4d8",
   "./assets/motion.css": "a9d07d557e331f46fd1c5b549db72e50c873e9a24ebfab05267bbb5fd6ceed90",
   "./assets/motion.js": "fbef7be543bbcde9d6f415d712dd42a253842a60aa3dcd6f4c90b941b5c24582",
-  "./assets/people-core.js": "fa873f569ceec7f200859209fa3722efdeaa6944cf498a384dbad95e3c9168f0",
+  "./assets/people-core.js": "a689ffd4341a0794e1f129fa6bfe37c5ba722c6e8ea5fa25f094f1a4bd38f1f5",
   "./assets/photo-core.js": "009152105af5b80ba50b419276c9e949155259a1dde7ce03f43583f7117a34a2",
   "./assets/pwa-updates.js": "cf3feb9167bed9dce5e841e4d547c34296da7170056b4cd3275eeeb5c329ae30",
   "./assets/style.css": "b32ad13eab092a08fc0a5f6a11676383b233d38c921c3b11c0058150faed77d4",
@@ -193,7 +193,7 @@ const DIGESTS = {
   "./data/knowledge/math.json": "ec8aa96091b27930971831321fff32f781ec74c49b01543c14a834986c87c46a",
   "./data/knowledge/physics.json": "1871e920b88e532cacd2851df82498b088b1ab64221d33de4696b8c11a676f5d",
   "./data/knowledge/politics.json": "1f9408b0f6038b9b7ff8fdadd118150f3381cd3467f117655088c25780fa500e",
-  "./data/meta.json": "275e3addba59548036099de3bca378fae875be33fe675c7e3d95d3d08143f858",
+  "./data/meta.json": "1957e26333720e1703c4be0f45c0aa1b653c8f4dc29ceb7fa9557f1dc7f3fa1c",
   "./data/methods/biology.json": "a8096e4934ec12eb14ed3868943c0d3e22dbaa1a7c6e04b965674d1b0d8a1609",
   "./data/methods/chemistry.json": "dd360af17f33b4a6aab8dae9f064b5399d94c9f7db8c685960b07a228b4662b2",
   "./data/methods/chinese.json": "763ac21ebde03e91f9db41b34be2ed09e8ecbbf5694375283d611539f219abae",
@@ -218,7 +218,7 @@ const DIGESTS = {
   "./data/writing-retired.json": "931414ec95530e99dc1bd2229c6f36c6827e37229c6ecf5f0a7fcfa1644c7d0e",
   "./data/writing.json": "b633ae43e82b9444ffbb1c5baf524e231b0296bf2c15ae97b91c9aced422df99"
 };
-const REVISION = "a0a7a0c4f11d";
+const REVISION = "7d15e040f7d9";
 const CACHE_NAME = VER + "-" + REVISION;
 const STAGING = CACHE_NAME + "-staging";
 const absolute = relative => new URL(relative, self.registration.scope).href;
