@@ -1,8 +1,71 @@
 {
   "kind": "qingjin-people-materials",
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T07:53:48+08:00",
+  "generatedAt": "2026-11-30T07:50:22+08:00",
   "items": [
+    {
+      "id": "pd-20261130-30193746",
+      "title": "取消早读，让孩子多睡一会儿（民生一线）",
+      "author": "吴丹 窦皓 张丹华 白光迪 门杰伟",
+      "publishedAt": "2026-11-30",
+      "edition": "13",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202611/30/content_30193746.html",
+      "tags": [
+        "睡眠健康",
+        "教育改革",
+        "学习效率"
+      ],
+      "summary": "报道介绍多地中小学探索推迟到校时间、取消统一早读。杭州采荷第三小学将到校时间推迟到8点半之前，早读改为自主晨间活动；西安方新小学第一节课调至8点20分，有学校调研显示学生日均睡眠增加20分钟以上。部分学校把诵读平移到下午或融入全天学习。受访专家认为在校时间缩短对课程教学提出更高要求。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-11-30T07:55:00+08:00",
+      "checkedAt": "2026-11-30T07:55:00+08:00"
+    },
+    {
+      "id": "pd-20261130-30193772",
+      "title": "争做太空“微创手术”先行者（我身边的最强大脑）",
+      "author": "金磊",
+      "publishedAt": "2026-11-30",
+      "edition": "19",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202611/30/content_30193772.html",
+      "tags": [
+        "航天科技",
+        "科研攻关",
+        "责任担当"
+      ],
+      "summary": "中国航天科技集团八院专家金磊讲述团队研制舱外激光维修装置的经历。该装置完成激光在轨精密切割维护试验，系国际上首次在太空通过遥操作实施的毫米级激光精密切割试验。团队用一年时间完成从地面到太空的全链条研制；方案评审时有人主张放宽1毫米捕获精度指标以保进度，团队最终调整试验计划，坚持原指标。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-11-30T07:55:00+08:00",
+      "checkedAt": "2026-11-30T07:55:00+08:00"
+    },
+    {
+      "id": "pd-20261130-30193774",
+      "title": "走向深海之路（大家谈人生）",
+      "author": "汪品先",
+      "publishedAt": "2026-11-30",
+      "edition": "20",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202611/30/content_30193774.html",
+      "tags": [
+        "科学探索",
+        "海洋意识",
+        "国际合作"
+      ],
+      "summary": "汪品先撰文回顾个人走向深海研究的经历：早年借助显微镜分析有孔虫化石研究海岸线变迁，1981年赴德国基尔大学进修，后多次建议我国参与国际大洋钻探计划，1997年获国务院批准。1999年他与一位美国教授共同担任南海大洋钻探航次首席科学家，在南沙深海取得500米岩心；后续研究提出板缘张裂、全球季风演变等新概念。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-11-30T07:55:00+08:00",
+      "checkedAt": "2026-11-30T07:55:00+08:00"
+    },
     {
       "id": "pd-20261129-30193723",
       "title": "匠心护非遗 文脉续新篇",
