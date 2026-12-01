@@ -1,8 +1,71 @@
 {
   "kind": "qingjin-people-materials",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T07:44:40+08:00",
+  "generatedAt": "2026-12-02T07:54:53+08:00",
   "items": [
+    {
+      "id": "pd-20261202-30194190",
+      "title": "七块碑（寻访·长征路上的故事）",
+      "author": "李万军",
+      "publishedAt": "2026-12-02",
+      "edition": "20",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/02/content_30194190.html",
+      "tags": [
+        "红色记忆",
+        "长征精神",
+        "寻访历史"
+      ],
+      "summary": "作者记述与妻子到贵州贞丰县小花江村寻访七块碑的经过。几经打听，他在新铁索桥南岸上方的老石板山道旁找到石碑，其中红军战斗遗址碑记载：1935年4月张爱萍率红三军团十一团在此布防，与敌对峙一天两夜，掩护中央红军主力抢渡北盘江。村中梁姓老人说，七块碑原指修铁索桥时立的功德碑，红军到来前已得名。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-02T07:50:00+08:00",
+      "checkedAt": "2026-12-02T07:54:00+08:00"
+    },
+    {
+      "id": "pd-20261202-30194285",
+      "title": "动人心者自心生（中国道路中国梦·青春为中国式现代化挺膺担当66）",
+      "author": "袁志平",
+      "publishedAt": "2026-12-02",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/02/content_30194285.html",
+      "tags": [
+        "民族文化",
+        "坚守热爱",
+        "艺术创新"
+      ],
+      "summary": "云南省歌舞剧院副院长、首席舞者袁志平讲述创作经历（记者张驰采访整理）。他听到改编的景颇族《目瑙纵歌》后半小时编成西装配长刀的刀舞，相关话题全网播放量破百亿。他12岁赴上海学舞，曾觉得家乡民族舞土气，20岁返乡看到佤族舞者后回到云南，又创作《太平有象》《鹇》，认为流量不能成为创作目标。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-02T07:50:00+08:00",
+      "checkedAt": "2026-12-02T07:54:00+08:00"
+    },
+    {
+      "id": "pd-20261202-30194288",
+      "title": "读懂“鸟浪奇观”里的生态答卷（纵横）",
+      "author": "任堃",
+      "publishedAt": "2026-12-02",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/02/content_30194288.html",
+      "tags": [
+        "生态保护",
+        "人与自然",
+        "绿色发展"
+      ],
+      "summary": "文章摘编自《大众日报》，介绍黄河入海口秋冬候鸟成群飞翔的景观。黄河尾闾曾面临泥沙淤积、湿地退化等问题，经盐碱地改良、湿地修复等治理，候鸟年年到来。据东营市观鸟协会统计，截至2026年8月当地记录鸟类411种，其中国家一级保护鸟类26种；今年10月以来接待观鸟12万人次，外地游客占比超60%。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-02T07:50:00+08:00",
+      "checkedAt": "2026-12-02T07:54:00+08:00"
+    },
     {
       "id": "pd-20261201-30193992",
       "title": "站上讲台，点亮科学梦想（深聚焦）",
