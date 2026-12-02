@@ -1,8 +1,71 @@
 {
   "kind": "qingjin-people-materials",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T07:54:53+08:00",
+  "generatedAt": "2026-12-03T07:50:56+08:00",
   "items": [
+    {
+      "id": "pd-20261203-30194400",
+      "title": "好运是结果，奋力一跃才是本质",
+      "author": "许锐",
+      "publishedAt": "2026-12-03",
+      "edition": "20",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/03/content_30194400.html",
+      "tags": [
+        "艺术创作",
+        "追求梦想",
+        "科技与美"
+      ],
+      "summary": "舞剧《锦鲤》编剧谈创作。作品源自北京舞蹈学院为龙年总台春晚创作的5分钟舞蹈，延展为约2小时舞剧，近日在国家大剧院演出。全剧不设字幕，以池中鱼喻世间人、以锦鲤喻梦想；运用威亚、影像、活动舞台让舞者升空。作者认为技术服务于审美与情感，锦鲤的本质在于奋力一跃而非好运。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-03T07:52:00+08:00",
+      "checkedAt": "2026-12-03T07:58:00+08:00"
+    },
+    {
+      "id": "pd-20261203-30194501",
+      "title": "让每个人都“上场”（暖闻热评）",
+      "author": "李一冉",
+      "publishedAt": "2026-12-03",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/03/content_30194501.html",
+      "tags": [
+        "全民参与",
+        "体育育人",
+        "乡村振兴"
+      ],
+      "summary": "评论以贵州榕江“村超”为例。当地学校办“班超”，看全班上场人数；2026年春季学期全县7万多学生中近4万人参与足球，58所学校885个班级参与，中小学生体质健康优良率从2022年28.9%升至2025年53.29%。截至今年10月自发形成2099支次啦啦队。文章认为让普通人共同参与是发展的根基。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-03T07:52:00+08:00",
+      "checkedAt": "2026-12-03T07:58:00+08:00"
+    },
+    {
+      "id": "pd-20261203-30194520",
+      "title": "高甲戏 逢少年",
+      "author": "新华社记者 姜克红摄影报道",
+      "publishedAt": "2026-12-03",
+      "edition": "10",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/03/content_30194520.html",
+      "tags": [
+        "非遗传承",
+        "戏曲文化",
+        "少年成长"
+      ],
+      "summary": "图片报道介绍福建南安市石井镇岑兜村。高甲戏是福建五大剧种之一，2006年列入首批国家级非遗名录，岑兜村是其重要发祥地。面对观众流失、后继乏人，村里自2015年设传习所，聘资深艺人常驻，免费教当地少年儿童唱腔、身段，累计培育学员300余名，并盘活闲置古厝发展传习、展演、研学。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-03T07:52:00+08:00",
+      "checkedAt": "2026-12-03T07:58:00+08:00"
+    },
     {
       "id": "pd-20261202-30194190",
       "title": "七块碑（寻访·长征路上的故事）",
