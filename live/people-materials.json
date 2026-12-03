@@ -1,8 +1,71 @@
 {
   "kind": "qingjin-people-materials",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T07:50:56+08:00",
+  "generatedAt": "2026-12-04T07:50:00+08:00",
   "items": [
+    {
+      "id": "pd-20261204-30194557",
+      "title": "路遥所写的，也是我们的生活（书里书外）",
+      "author": "王天云",
+      "publishedAt": "2026-12-04",
+      "edition": "20",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/04/content_30194557.html",
+      "tags": [
+        "文学创作",
+        "生活积累",
+        "奋斗精神"
+      ],
+      "summary": "路遥弟弟王天云口述、贾若莹整理，介绍新书《我的哥哥路遥》。他留在陕西延川郭家沟务农、侍奉养父母，曾是县里第一个万元户，其经历被写进《平凡的世界》，被认为是孙少安原型。路遥写《人生》初稿时曾每天工作18小时，为《平凡的世界》在陕北各地奔波搜集素材，身体垮了仍坚持完成第三部。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-04T07:50:00+08:00",
+      "checkedAt": "2026-12-04T07:58:00+08:00"
+    },
+    {
+      "id": "pd-20261204-30194567",
+      "title": "情暖大湾村",
+      "author": "本报记者 张志锋 唐露薇 李俊杰",
+      "publishedAt": "2026-12-04",
+      "edition": "01",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/04/content_30194567.html",
+      "tags": [
+        "乡村振兴",
+        "脱贫致富",
+        "返乡创业"
+      ],
+      "summary": "通讯回访安徽金寨县大湾村。2016年4月习近平总书记曾到村考察脱贫。2017年村里引进龙头企业翻新2000亩老茶园，400多户茶农户均年增收9800元；70多家民宿、农家乐年均总营收2000多万元，去年接待游客75万人次。90后漆黎明辞去南京工作返乡开民宿，村晚已连办八届。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-04T07:50:00+08:00",
+      "checkedAt": "2026-12-04T07:58:00+08:00"
+    },
+    {
+      "id": "pd-20261204-30194591",
+      "title": "给孩子成长适当留白（人民锐评）",
+      "author": "李拯",
+      "publishedAt": "2026-12-04",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/04/content_30194591.html",
+      "tags": [
+        "教育减负",
+        "成长节奏",
+        "家庭教育"
+      ],
+      "summary": "评论针对部分家长只让小学生上半天学、下午去补习超前学习的现象。文章认为孩子才是学习主体，长期高密度填鸭式学习会消耗学习热情；人工智能时代更需要创造力、想象力和沟通能力；以水墨画留白作比，主张给孩子成长留出空间，留白不是放任躺平，而是拒绝短视内卷。摘编自人民锐评微信公众号。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-04T07:50:00+08:00",
+      "checkedAt": "2026-12-04T07:58:00+08:00"
+    },
     {
       "id": "pd-20261203-30194400",
       "title": "好运是结果，奋力一跃才是本质",
