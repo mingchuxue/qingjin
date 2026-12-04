@@ -1,8 +1,92 @@
 {
   "kind": "qingjin-people-materials",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T07:50:00+08:00",
+  "generatedAt": "2026-12-05T07:44:32+08:00",
   "items": [
+    {
+      "id": "pd-20261205-30194780",
+      "title": "石头做衣服，看懂玄武岩“变身记”（院士讲科普）",
+      "author": "徐卫林",
+      "publishedAt": "2026-12-05",
+      "edition": "06",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/05/content_30194780.html",
+      "tags": [
+        "科技创新",
+        "新材料",
+        "科学精神"
+      ],
+      "summary": "中国工程院院士徐卫林撰文科普：玄武岩碎石在1300至1500摄氏度熔化后，经铂铑合金漏板拉丝制成直径约5微米的纤维，团队经上千次试验摸索稳定工艺参数。团队用近4年研制出11.3克的玄武岩纤维国旗，随嫦娥六号在月球背面展开；又研发卷芯纺等工艺，使面料经1300摄氏度喷枪灼烧时背面仍保持安全低温，用于消防防护等领域。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-05T07:47:00+08:00",
+      "checkedAt": "2026-12-05T07:52:00+08:00"
+    },
+    {
+      "id": "pd-20261205-30194787",
+      "title": "中餐：绵延古今的生活史诗",
+      "author": "",
+      "publishedAt": "2026-12-05",
+      "edition": "07",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/05/content_30194787.html",
+      "tags": [
+        "非遗保护",
+        "饮食文化",
+        "文化传承"
+      ],
+      "summary": "文化遗产版专题：2026年12月1日，中餐——中国人关于食物烹饪及享用的知识和实践列入人类非物质文化遗产代表作名录，中国人类非遗总数达46项。版面介绍马王堆汉墓出土的240余件漆食器及列有近百款菜式的遣册、元代饮膳太医编撰的营养学专著《饮膳正要》，并有宁夏中宁蒿子面制作技艺传承人于振玲讲述学艺与坚持经历。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-05T07:47:00+08:00",
+      "checkedAt": "2026-12-05T07:52:00+08:00"
+    },
+    {
+      "id": "pd-20261205-30194793",
+      "title": "凌晨五点的街灯下",
+      "author": "向刚",
+      "publishedAt": "2026-12-05",
+      "edition": "08",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/05/content_30194793.html",
+      "tags": [
+        "平凡劳动者",
+        "勤劳",
+        "生活观察"
+      ],
+      "summary": "副刊散文。作者在鄂西北山区集镇经营杂货店，每天凌晨5点出门开店。文中记述种菜卖菜20多年、靠卖菜供女儿读大学并用微信群服务老顾客的凤梅阿姨，退休后沿街叫卖自种蔬菜、享受劳动快乐的退休教师，以及凌晨4点开始清扫街道的环卫工人。作者利用清晨空闲读书，一年至多读完30本。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-05T07:47:00+08:00",
+      "checkedAt": "2026-12-05T07:52:00+08:00"
+    },
+    {
+      "id": "pd-20261205-30194798",
+      "title": "新时代贵州“桥”变",
+      "author": "本报记者 马跃峰 苏滨",
+      "publishedAt": "2026-12-05",
+      "edition": "01",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/05/content_30194798.html",
+      "tags": [
+        "桥梁建设",
+        "奋斗精神",
+        "生态治理"
+      ],
+      "summary": "通讯讲述贵州桥梁建设变化：全省建成1.3万座公路桥，世界前100座高桥近半在贵州；花江峡谷大桥主跨1420米、距水面625米，2025年9月通车。遵义团结村老支书黄大发自上世纪60年代起带领村民奋战30余年，在绝壁修成9400米水渠；89岁义务巡河员雷月琴多次手绘河流污染图，推动贵阳贯城河揭盖复涌。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-05T07:47:00+08:00",
+      "checkedAt": "2026-12-05T07:52:00+08:00"
+    },
     {
       "id": "pd-20261204-30194557",
       "title": "路遥所写的，也是我们的生活（书里书外）",
