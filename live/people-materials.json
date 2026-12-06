@@ -1,8 +1,92 @@
 {
   "kind": "qingjin-people-materials",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T07:49:03+08:00",
+  "generatedAt": "2026-12-07T07:49:26+08:00",
   "items": [
+    {
+      "id": "pd-20261207-30194930",
+      "title": "合力共护“校园餐”安全（贯彻五中全会精神一线见闻）",
+      "author": "本报记者 崔佳 刘梦丹",
+      "publishedAt": "2026-12-07",
+      "edition": "01",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/07/content_30194930.html",
+      "tags": [
+        "校园餐",
+        "食品安全",
+        "公共责任"
+      ],
+      "summary": "报道黑龙江哈尔滨整治校园餐问题：第二十四中学食堂员工每天对食材做农残快检并录入市场监管平台，校长执行陪餐制度，询问学生对菜品的意见；平房区中小学和幼儿园把六大类食材打包公开招标，近60家企业报名，家长和教师代表全程在评标现场，最终选出11家供应商；农业农村、公安、发改、财政、卫健等部门分段把关，纪委监委开展专项监督。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-07T07:50:00+08:00",
+      "checkedAt": "2026-12-07T07:58:00+08:00"
+    },
+    {
+      "id": "pd-20261207-30194951",
+      "title": "奔跑的城市，为啥学习“漫步”（评论员观察）",
+      "author": "盛玉雷",
+      "publishedAt": "2026-12-07",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/07/content_30194951.html",
+      "tags": [
+        "城市治理",
+        "人文关怀",
+        "快与慢"
+      ],
+      "summary": "评论员文章以城市的快与慢为题：深圳梅观快速路上建有近50米宽的生态廊桥供豹猫、猕猴通行；南京南站设置画出转向路径的指路牌；北京宣武医院南侧路口非高峰期行人绿灯由44秒延长到50秒，因该处老人与患者较多；2026年春运期间杭州东站用一列不发车的绿皮火车为深夜旅客提供免费歇脚点。文章认为放慢节奏是生活提质与精细治理。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-07T07:50:00+08:00",
+      "checkedAt": "2026-12-07T07:58:00+08:00"
+    },
+    {
+      "id": "pd-20261207-30194956",
+      "title": "“有气有劲”，练就“得意技”（暖闻热评）",
+      "author": "李硕",
+      "publishedAt": "2026-12-07",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/07/content_30194956.html",
+      "tags": [
+        "坚持",
+        "挫折",
+        "专注"
+      ],
+      "summary": "评论由2026年世界摔跤锦标赛中国摔跤队获3金3铜、走出多年低谷谈起，教练和队员都提到有气有劲的训练方针。文章列举舞者刘岩彩排坠落致双腿失去知觉后转向手舞研究；第四十八届世界技能大赛糖艺/西点制作金牌得主王天祥称经验是重复，一个细微造型要重复上百次；塞罕坝造林成活率曾不足8%，三代人接续把荒原变成林海。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-07T07:50:00+08:00",
+      "checkedAt": "2026-12-07T07:58:00+08:00"
+    },
+    {
+      "id": "pd-20261207-30195005",
+      "title": "雪地上的孩子（遇见）",
+      "author": "刘汉斌",
+      "publishedAt": "2026-12-07",
+      "edition": "20",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/07/content_30195005.html",
+      "tags": [
+        "专注",
+        "童年",
+        "生活观察"
+      ],
+      "summary": "副刊散文。作者记述小雪节气后县城初雪次日，午饭途中在广场看到一个穿校服的小男孩趴在游乐场仿真草地上，把课本和作业摊在地上专心写作业；作者拍照时快门声惊动了他，他抬头看了一眼又继续写。男孩在冰冷地上趴了约20分钟，写完后起身离开，作者由此想到自己上小学四年级的儿子。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-07T07:50:00+08:00",
+      "checkedAt": "2026-12-07T07:58:00+08:00"
+    },
     {
       "id": "pd-20261206-30194909",
       "title": "藏在城市中央的温润“绿心”（美丽中国行）",
