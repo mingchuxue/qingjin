@@ -1,8 +1,92 @@
 {
   "kind": "qingjin-people-materials",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T07:49:26+08:00",
+  "generatedAt": "2026-12-08T07:51:00+08:00",
   "items": [
+    {
+      "id": "pd-20261208-30195219",
+      "title": "那簇苔藓为什么向北（金台随笔）",
+      "author": "达仁",
+      "publishedAt": "2026-12-08",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/08/content_30195219.html",
+      "tags": [
+        "地理教育",
+        "自然观察",
+        "家国情怀"
+      ],
+      "summary": "随笔从作者的孩子在植物园借树下苔藓辨别方向说起，孩子称这一方法是在课堂上学到的，作者用手机指南针核对无误。文章认为地理并非只需背诵的死知识，即便有手机等技术设备，地理仍是认识世界的基础学问和人文素养的底座，并以江南多才子、长安长期为都城、雁门关战事多等问题为例，说明地理教育把人与山川、乡土和家国联系在一起。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-08T07:52:00+08:00",
+      "checkedAt": "2026-12-08T07:58:00+08:00"
+    },
+    {
+      "id": "pd-20261208-30195220",
+      "title": "守住学术诚信的层层关口（人民锐评）",
+      "author": "孙亚慧",
+      "publishedAt": "2026-12-08",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/08/content_30195220.html",
+      "tags": [
+        "学术诚信",
+        "科研",
+        "人工智能"
+      ],
+      "summary": "评论由中南大学通报湘雅二医院、湘雅医院3篇论文存在学术不端说起，论文中有把Hunan写成Human、标尺1厘米画出12个小格等低级错误。文章追问通讯作者、作者单位和同行评议等关口为何失守，提到生成式人工智能降低了造假门槛，列举安徽财经大学、西安一家医院的相关通报，并以王振义、林巧稚、顾方舟的科研经历说明做学问贵在求真。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-08T07:52:00+08:00",
+      "checkedAt": "2026-12-08T07:58:00+08:00"
+    },
+    {
+      "id": "pd-20261208-30195275",
+      "title": "阅读不是一道单选题（人文茶座）",
+      "author": "耿磊",
+      "publishedAt": "2026-12-08",
+      "edition": "18",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/08/content_30195275.html",
+      "tags": [
+        "阅读",
+        "数字时代",
+        "独立思考"
+      ],
+      "summary": "文章从八部门联合印发通知支持实体书店服务全民阅读、一些关停书店恢复经营谈起，回顾阅读载体从甲骨简牍到印刷术的变化，分析数字阅读的便捷与纸质阅读的专注。作者认为两者并非对立，可按研读经典、检索文献、利用碎片时间等不同场景搭配使用，关键在于主动选择和驾驭信息，而不是被算法推着走。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-08T07:52:00+08:00",
+      "checkedAt": "2026-12-08T07:58:00+08:00"
+    },
+    {
+      "id": "pd-20261208-30195285",
+      "title": "我是庄稼汉，也是“戏中人”（乡音）",
+      "author": "赵鸿",
+      "publishedAt": "2026-12-08",
+      "edition": "11",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/08/content_30195285.html",
+      "tags": [
+        "乡村振兴",
+        "东西部协作",
+        "乡土文艺"
+      ],
+      "summary": "宁夏西吉县张岔村移民赵鸿口述：1997年他随吊庄移民来到闽宁镇前身玉泉营经济开发区，起初住地窝子、喝苦井水，不少人返乡，他留了下来。此后闽宁村成立，学校、医院、公路等陆续建成。他牵头办起闽宁镇富民秦腔剧团，参演电视剧《山海情》；如今戏剧村落项目有300多名演员，很多是当地村民，演的是自己的故事。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-08T07:52:00+08:00",
+      "checkedAt": "2026-12-08T07:58:00+08:00"
+    },
     {
       "id": "pd-20261207-30194930",
       "title": "合力共护“校园餐”安全（贯彻五中全会精神一线见闻）",
