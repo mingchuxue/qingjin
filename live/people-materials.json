@@ -1,8 +1,92 @@
 {
   "kind": "qingjin-people-materials",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T07:51:00+08:00",
+  "generatedAt": "2026-12-09T07:48:16+08:00",
   "items": [
+    {
+      "id": "pd-20261209-30195433",
+      "title": "寻常农房成了艺术地标（文艺赋美乡村）",
+      "author": "本报记者 顾春",
+      "publishedAt": "2026-12-09",
+      "edition": "12",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/09/content_30195433.html",
+      "tags": [
+        "乡村振兴",
+        "艺术",
+        "文化生活"
+      ],
+      "summary": "报道介绍浙江杭州西湖区外桐坞村：村子毗邻中国美术学院象山校区，2007年起美院教师陆续租下村屋建工作室，如今有130余家艺术工作室、230多名艺术家。村里开设免费书画班，54岁村民厉萍从拿锄头到成为村美术馆馆长，87岁村民学了4年书法。村民通过出租房屋获得租金，茶叶也因艺术设计卖出更好价钱。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-09T07:50:00+08:00",
+      "checkedAt": "2026-12-09T07:58:00+08:00"
+    },
+    {
+      "id": "pd-20261209-30195439",
+      "title": "别让“好人受苦”的谣言消解善意（民生观）",
+      "author": "程晨",
+      "publishedAt": "2026-12-09",
+      "edition": "14",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/09/content_30195439.html",
+      "tags": [
+        "网络谣言",
+        "善意",
+        "媒介素养"
+      ],
+      "summary": "评论指出，一则郑州姑娘捐献造血干细胞却不敢请假的故事在网上流传，《大河报》辟谣称系谣言。文章列举冒用安徽好人殷华婷视频、北京一房产中介编造救人被撞等同类谣言，造谣者均受到法律惩罚。文中介绍，配型成功后红十字会会发公函与捐献者单位对接协调假期，并建议媒体报道好人好事时补上相关科普。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-09T07:50:00+08:00",
+      "checkedAt": "2026-12-09T07:58:00+08:00"
+    },
+    {
+      "id": "pd-20261209-30195496",
+      "title": "爱种菜，种出了什么（暖闻热评）",
+      "author": "邹翔",
+      "publishedAt": "2026-12-09",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/09/content_30195496.html",
+      "tags": [
+        "种菜",
+        "确定性",
+        "创新进取"
+      ],
+      "summary": "评论由网友晒巨型蔬菜、年轻人在工位种菜成为社交热点说起，谈到种菜从老年爱好扩展到年轻人、从农村扩展到城市阳台和共享菜园乃至中国空间站。作者认为种菜带来确定性和踏实感，是一种生产型爱好，并列举四子王旗、阿里高原乡村、永兴岛、南极中山站种菜，以及青海冷凉蔬菜出口、甘肃临夏发展玫瑰鲜切花产业等事例。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-09T07:50:00+08:00",
+      "checkedAt": "2026-12-09T07:58:00+08:00"
+    },
+    {
+      "id": "pd-20261209-30195497",
+      "title": "翻越心中的“山”（金台随笔）",
+      "author": "阿木拉且",
+      "publishedAt": "2026-12-09",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/09/content_30195497.html",
+      "tags": [
+        "奋斗",
+        "家乡",
+        "青年选择"
+      ],
+      "summary": "作者在四川大凉山土生土长，由一名在大凉山支教7年的上海青年为孩子们写的歌曲走红谈起，回忆儿时山路难行、乡亲为省车费步行赶集，后靠读书走出大山。在外闯荡多年后，作者回到家乡工作，看到越来越多人返乡，核桃、药材、彝绣等产品经网路和道路销往山外。文章认为山既是阻隔也是舞台，人生之山要靠不断翻越。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-09T07:50:00+08:00",
+      "checkedAt": "2026-12-09T07:58:00+08:00"
+    },
     {
       "id": "pd-20261208-30195219",
       "title": "那簇苔藓为什么向北（金台随笔）",
