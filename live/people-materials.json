@@ -1,8 +1,92 @@
 {
   "kind": "qingjin-people-materials",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T07:48:16+08:00",
+  "generatedAt": "2026-12-10T07:45:21+08:00",
   "items": [
+    {
+      "id": "pd-20261210-30195712",
+      "title": "中餐申遗品百味（评论员观察）",
+      "author": "吕晓勋",
+      "publishedAt": "2026-12-10",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/10/content_30195712.html",
+      "tags": [
+        "文化自信",
+        "非遗传承",
+        "中外交流"
+      ],
+      "summary": "评论介绍中餐相关项目近日列入联合国教科文组织人类非遗代表作名录，中国共有46个项目列入相关名录、名册。文章从筷子使用、食循天时、围桌共食等习俗谈饮食中的文化理念，提及美国学者杜博思在山东的饮食见闻、截至2025年末海外中餐门店近70万家，并以沙县小吃建立产业链标准、广东推进粤菜师傅工程为例，认为申遗只是起点，非遗需融入生活活态传承。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-10T07:50:00+08:00",
+      "checkedAt": "2026-12-10T07:58:00+08:00"
+    },
+    {
+      "id": "pd-20261210-30195714",
+      "title": "老手艺不妨多些“孩子气”（暖闻热评）",
+      "author": "程诚",
+      "publishedAt": "2026-12-10",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/10/content_30195714.html",
+      "tags": [
+        "传统手艺",
+        "创新传承",
+        "好奇心"
+      ],
+      "summary": "评论由湖北宜昌手艺人陈孝东为女儿制作榫卯木蜗牛玩具走红网络说起，该玩具不用钉子和胶水，牵绳即可爬行。文章谈到宋代婴戏图中的玩具、鲁班锁和竹蜻蜓等传统技艺的儿童版，列举电子游戏带动非遗关注、云南鹤庆银器作坊与高校合作、北京西城中小学生做中轴建筑模型等事例，认为老手艺可借好奇心和趣味吸引更多人接近与传承。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-10T07:50:00+08:00",
+      "checkedAt": "2026-12-10T07:58:00+08:00"
+    },
+    {
+      "id": "pd-20261210-30195716",
+      "title": "甲骨释字，贵在深耕（纵横）",
+      "author": "丁春凌",
+      "publishedAt": "2026-12-10",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/10/content_30195716.html",
+      "tags": [
+        "坚守",
+        "冷门绝学",
+        "文化传承"
+      ],
+      "summary": "文章由释读一个甲骨文字可获国家奖励10万元的消息谈起：约4000个甲骨文单字目前认出约1500个；中国文字博物馆2016年起悬赏，10年间复旦大学蒋玉斌因释读一字获奖。作者认为甲骨文发现证实商朝为信史，学者长期坐冷板凳接力研究；悬赏也带动公众了解甲骨文；AI可辅助，但破解仍需学者持续深耕。原文摘编自《辽宁日报》。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-10T07:50:00+08:00",
+      "checkedAt": "2026-12-10T07:58:00+08:00"
+    },
+    {
+      "id": "pd-20261210-30195733",
+      "title": "一份建议，“唤”来148名“田管家”",
+      "author": "吴心怡",
+      "publishedAt": "2026-12-10",
+      "edition": "08",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/10/content_30195733.html",
+      "tags": [
+        "基层治理",
+        "责任担当",
+        "乡村振兴"
+      ],
+      "summary": "海南日报记者报道：海南儋州市纪委监委在监督中发现部分高标准农田存在建后管护机制缺失、运维保障缺位等问题，向市农业农村局发出监察建议。随后当地出台建后管护指导意见，建立村级每日巡查、镇级每月排查、市级季度抽查、年度全面核查的管护制度，现有148名村级管护员，如王五镇新地村的童石佐每天巡查沟渠，及时上报处理问题。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-10T07:50:00+08:00",
+      "checkedAt": "2026-12-10T07:58:00+08:00"
+    },
     {
       "id": "pd-20261209-30195433",
       "title": "寻常农房成了艺术地标（文艺赋美乡村）",
