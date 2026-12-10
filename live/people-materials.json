@@ -1,8 +1,92 @@
 {
   "kind": "qingjin-people-materials",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T07:45:21+08:00",
+  "generatedAt": "2026-12-11T07:50:02+08:00",
   "items": [
+    {
+      "id": "pd-20261211-30195826",
+      "title": "办好“敞开门”的教育（评论员观察）",
+      "author": "朱燕",
+      "publishedAt": "2026-12-11",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/11/content_30195826.html",
+      "tags": [
+        "终身学习",
+        "公共文化",
+        "学习型社会"
+      ],
+      "summary": "评论以国家图书馆公开课为例：该课程已延续11年，网站免注册免登录、永久在线，有2300余讲资源，官网点击量超13亿人次。文章还提到广州、杭州等地夜校和青年夜校，浙江温岭乡村艺校按村民需求和农时排课，上海、长沙、重庆等地完善夜校课程与管理，认为公共课堂应在回应需求与引领需求间把握分寸，把一时热度变成稳定供给，为学习型社会筑基。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-11T07:49:00+08:00",
+      "checkedAt": "2026-12-11T07:50:30+08:00"
+    },
+    {
+      "id": "pd-20261211-30195828",
+      "title": "微短剧怎样走进乡土（纵横）",
+      "author": "缪翼",
+      "publishedAt": "2026-12-11",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/11/content_30195828.html",
+      "tags": [
+        "乡村振兴",
+        "真实叙事",
+        "平台责任"
+      ],
+      "summary": "文章提到山东青岛北梁家庄这个常住人口500余人的小山村，村民凭一部手机拍出累计播放量超10亿次的系列微短剧，带动板栗、红薯、大樱桃销售。作者同时批评部分微短剧刻意丑化农民、歪曲乡村生活，认为应鼓励关注普通人日常的真实作品，并提及《微短剧发展管理办法》对平台审核把关的要求。原文摘编自《农民日报》。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-11T07:49:00+08:00",
+      "checkedAt": "2026-12-11T07:50:30+08:00"
+    },
+    {
+      "id": "pd-20261211-30195836",
+      "title": "对一线工作者多些理解（民生观）",
+      "author": "窦瀚洋",
+      "publishedAt": "2026-12-11",
+      "edition": "07",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/11/content_30195836.html",
+      "tags": [
+        "换位思考",
+        "基层工作",
+        "六尺巷"
+      ],
+      "summary": "评论由一段执法人员跪地劝离占道商贩的短视频说起。作者向相关单位核实，当事摊贩多次劝导无果后陷入僵持，单位事后认为举动不妥并提出规范要求。文章联系此前乘务员遭旅客指责后下跪一事，认为秩序维护应依靠制度流程而非一线人员牺牲尊严，并以六尺巷故事为例，倡导执法者与摊贩彼此换位思考、理性沟通。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-11T07:49:00+08:00",
+      "checkedAt": "2026-12-11T07:50:30+08:00"
+    },
+    {
+      "id": "pd-20261211-30195874",
+      "title": "一个老工业村找回了乡愁（美丽乡村我的家）",
+      "author": "郁静娴",
+      "publishedAt": "2026-12-11",
+      "edition": "18",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/11/content_30195874.html",
+      "tags": [
+        "乡村振兴",
+        "产业转型",
+        "不忘根本"
+      ],
+      "summary": "记者报道：山东招远大户陈家村曾靠村办企业发展为工业村，村党委书记陈松海带领村民重拾农业，村集体每年拿出企业10%利润发展现代农业，建成1.25万亩产业园，农行推出贷款支持合作社和家庭农场。村里发展果品加工、户外运动和赛事，带动周边2600多名村民就业。2025年村集体营收1.7亿元，村民人均可支配收入3.6万元。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-11T07:49:00+08:00",
+      "checkedAt": "2026-12-11T07:50:30+08:00"
+    },
     {
       "id": "pd-20261210-30195712",
       "title": "中餐申遗品百味（评论员观察）",
