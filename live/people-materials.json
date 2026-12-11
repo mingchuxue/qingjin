@@ -1,8 +1,92 @@
 {
   "kind": "qingjin-people-materials",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T07:50:02+08:00",
+  "generatedAt": "2026-12-12T07:46:18+08:00",
   "items": [
+    {
+      "id": "pd-20261212-30195980",
+      "title": "矢志国防科研，向“无人区”挺进（最美新时代革命军人）",
+      "author": "金正波",
+      "publishedAt": "2026-12-12",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/12/content_30195980.html",
+      "tags": [
+        "科研报国",
+        "坚守初心",
+        "团队协作"
+      ],
+      "summary": "记者报道军事科学院国防科技创新研究院研究员常超：他2002年保送清华，博士毕业后赴国外做博士后，出站后回国奔赴西部某科研基地研究高功率微波5年，解决微波系统自击穿难题，36岁成为国家自然科学奖二等奖最年轻的第一完成人。2018年转向太赫兹研究，从零建实验室；他在团队组会设固定环节专讲卡住的问题，帮助年轻人成长。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-12T07:47:00+08:00",
+      "checkedAt": "2026-12-12T07:50:00+08:00"
+    },
+    {
+      "id": "pd-20261212-30195981",
+      "title": "一门老手艺，拓出产业新空间（大国小村）",
+      "author": "曾亦辰",
+      "publishedAt": "2026-12-12",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/12/content_30195981.html",
+      "tags": [
+        "非遗传承",
+        "乡村振兴",
+        "开放共享"
+      ],
+      "summary": "记者报道甘肃甘谷县新兴镇永安村的脊兽制作技艺，该技艺2006年列入甘肃省非遗名录。过去手艺不外传，上世纪90年代订单增多后，传承人开始愿意教更多村民，逐步形成分工衔接的产业链，年收益达5000万元、户均增收约10万元。当地推广环保新型窑炉，培养非遗传承人80余名，成立产业协会并打造品牌。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-12T07:47:00+08:00",
+      "checkedAt": "2026-12-12T07:50:00+08:00"
+    },
+    {
+      "id": "pd-20261212-30195996",
+      "title": "木棉树下的生态智慧",
+      "author": "任明迅",
+      "publishedAt": "2026-12-12",
+      "edition": "08",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/12/content_30195996.html",
+      "tags": [
+        "农业文化遗产",
+        "生态智慧",
+        "因地制宜"
+      ],
+      "summary": "海南大学教授撰文介绍海南昌江木棉稻田复合系统，该系统2026年9月入选第八批中国重要农业文化遗产，历史至少可追溯至南宋。当地以木棉开花为春耕信号；木棉花引鸟控虫，落花补充养分，先花后叶不挡秧苗阳光，果絮可纺织，是黎锦主要原料。成排木棉还能固坎、减风，系统也保存了黎族船型屋。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-12T07:47:00+08:00",
+      "checkedAt": "2026-12-12T07:50:00+08:00"
+    },
+    {
+      "id": "pd-20261212-30195998",
+      "title": "殷墟和三星堆青铜器为何连接技术不一样",
+      "author": "刘煜 喻明玥",
+      "publishedAt": "2026-12-12",
+      "edition": "08",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/12/content_30195998.html",
+      "tags": [
+        "考古",
+        "传统工艺",
+        "文化多样性"
+      ],
+      "summary": "两位考古研究者撰文比较晚商青铜器的连接工艺：殷墟青铜器以铸接为主，如妇好方尊肩部兽头采用榫卯式后铸法；三星堆青铜器多采用类似现代钎焊的焊接，青铜神树、铜顶尊跪坐人像等由部件分别铸成后再浇铜液连接。作者认为差异可能源于功能不同：殷墟礼器重近观的纹饰完整，三星堆器物体量高大、更重远观。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-12T07:47:00+08:00",
+      "checkedAt": "2026-12-12T07:50:00+08:00"
+    },
     {
       "id": "pd-20261211-30195826",
       "title": "办好“敞开门”的教育（评论员观察）",
