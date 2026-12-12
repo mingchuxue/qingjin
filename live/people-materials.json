@@ -1,8 +1,92 @@
 {
   "kind": "qingjin-people-materials",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T07:46:18+08:00",
+  "generatedAt": "2026-12-13T07:53:33+08:00",
   "items": [
+    {
+      "id": "pd-20261213-30196101",
+      "title": "“过日子课”缘何“圈粉”大学生（教育时评）",
+      "author": "吴月",
+      "publishedAt": "2026-12-13",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/13/content_30196101.html",
+      "tags": [
+        "生活教育",
+        "劳动教育",
+        "全面发展"
+      ],
+      "summary": "评论文章介绍南开大学通识选修课校园劳育与生活素养提升实践走红，学生在课上学做菜、换插座、修剪花材；武汉大学、南京传媒学院等也开设烹饪、收纳、租房签约、医保使用等生活课程。文中提到一项1300余名大学生参与的调查，近九成受访者认为高校有必要开设生活常识类课程。作者认为教育应关注学生真实需求，培养全面发展的人。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-13T07:54:00+08:00",
+      "checkedAt": "2026-12-13T07:58:00+08:00"
+    },
+    {
+      "id": "pd-20261213-30196103",
+      "title": "让学生向下扎根、向上生长（在一线）",
+      "author": "李波 李蕊",
+      "publishedAt": "2026-12-13",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/13/content_30196103.html",
+      "tags": [
+        "基层医疗",
+        "扎根乡土",
+        "职业选择"
+      ],
+      "summary": "记者报道山东医学高等专科学校培养基层卫生人才：学校前身1966年在沂水建立，专为沂蒙老区培养医务人员。学校精简重复课程，强化农村常见病诊疗与基层急救教学，推行1.5年校内加1.5年医院的分段培养，组织学生随乡医进村入户。2017年起与荣成市开展订单定向免费医学生培养，累计签约104名，69名毕业生已到基层岗位。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-13T07:54:00+08:00",
+      "checkedAt": "2026-12-13T07:58:00+08:00"
+    },
+    {
+      "id": "pd-20261213-30196111",
+      "title": "文学的力量（文化中国行·人文观察）",
+      "author": "张文 李纵 陈隽逸",
+      "publishedAt": "2026-12-13",
+      "edition": "07",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/13/content_30196111.html",
+      "tags": [
+        "素人写作",
+        "逆境成长",
+        "文化乡村"
+      ],
+      "summary": "记者报道三地普通人写作：宁夏西吉县1600多人长期从事文学创作，农民单小花用旧作业本写日记起步，2023年成为中国作协会员；行动不便的马骏在手机上打字写作，作品获骏马奖。东莞樟木头镇作家村已有100多名作家和文艺工作者入驻。贵州绥阳农民郑继方20年写下2000余首诗文，腾出自家老屋办诗词文化大院。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-13T07:54:00+08:00",
+      "checkedAt": "2026-12-13T07:58:00+08:00"
+    },
+    {
+      "id": "pd-20261213-30196114",
+      "title": "以书籍设计涵养美好心灵",
+      "author": "李宏庆",
+      "publishedAt": "2026-12-13",
+      "edition": "08",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/13/content_30196114.html",
+      "tags": [
+        "美育",
+        "书籍设计",
+        "传统创新"
+      ],
+      "summary": "作者结合第十一届书籍设计艺术展览近千件作品，介绍书籍设计趋势：设计师更早介入文本，在纸张、装订、开本上做文章；《礼出红山》借鉴红山文化积石冢形制，《城铭流韵》以爬坡式装订模拟沿城墙拾级而上；《朝花夕拾》百年纪念版同时呈现读本、手稿与照片。作者认为AI可辅助设计，但书籍设计的关键在于深入挖掘文本内涵。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-13T07:54:00+08:00",
+      "checkedAt": "2026-12-13T07:58:00+08:00"
+    },
     {
       "id": "pd-20261212-30195980",
       "title": "矢志国防科研，向“无人区”挺进（最美新时代革命军人）",
