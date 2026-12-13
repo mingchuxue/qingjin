@@ -1,8 +1,92 @@
 {
   "kind": "qingjin-people-materials",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T07:53:33+08:00",
+  "generatedAt": "2026-12-14T07:49:43+08:00",
   "items": [
+    {
+      "id": "pd-20261214-30196134",
+      "title": "用好海洋这个药物创新的资源宝库（“咖”说科技）",
+      "author": "张峻峰",
+      "publishedAt": "2026-12-14",
+      "edition": "17",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/14/content_30196134.html",
+      "tags": [
+        "海洋科技",
+        "药物研发",
+        "科技创新"
+      ],
+      "summary": "中国海洋大学校长张峻峰撰文（记者刘诗瑶采访整理）：自然资源部报告显示，我国海洋药物和功能制品业增加值从2012年300多亿元增至2025年996亿元，海洋天然产物发现量居全球第一。自20世纪80年代首个现代海洋药物藻酸双酯钠问世，我国已批准约10款海洋药物上市，十四五以来近10个海洋创新药获批临床。作者呼吁加强基础研究并融合人工智能等技术。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-14T07:49:12+08:00",
+      "checkedAt": "2026-12-14T07:49:37+08:00"
+    },
+    {
+      "id": "pd-20261214-30196145",
+      "title": "坚持比天赋更重要（书里书外）",
+      "author": "杜珏璞",
+      "publishedAt": "2026-12-14",
+      "edition": "20",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/14/content_30196145.html",
+      "tags": [
+        "坚持",
+        "天赋与努力",
+        "网络文学"
+      ],
+      "summary": "网络作家杀虫队队员（杜珏璞）讲述创作《十日终焉》的经历：两年多里每天为四五千字更新苦思，完结后一度被孤独感包围。作者起初写作只为补贴家用，后因不想让支持者失望而坚持；连载半年多无人看时仍坚持并开了第二本书。作者见过不少有天赋的新人因3个月无人阅读而放弃，认为写作重要的是沉下心坚持下去。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-14T07:49:08+08:00",
+      "checkedAt": "2026-12-14T07:49:37+08:00"
+    },
+    {
+      "id": "pd-20261214-30196191",
+      "title": "好一群沙漠“胡杨”（现场评论·铸牢共同体 中华一家亲）",
+      "author": "崔妍",
+      "publishedAt": "2026-12-14",
+      "edition": "09",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/14/content_30196191.html",
+      "tags": [
+        "民族团结",
+        "生态治理",
+        "艰苦奋斗"
+      ],
+      "summary": "评论部编辑结合新疆调研见闻撰文：塔克拉玛干沙漠北缘的柯柯牙荒漠绿化工程已形成120余万亩生态林、经济林和景观林；兵团十六团一连职工吕培贵与生活困难的亚森·吐孙结亲，帮其家通电通水、种下200亩棉田；尉犁县达西村在盐碱滩养殖青蟹、生蚝。浙江一公益项目已让超5万棵果树扎根阿克苏。作者以胡杨比喻各族群众相互扶持。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-14T07:49:02+08:00",
+      "checkedAt": "2026-12-14T07:49:37+08:00"
+    },
+    {
+      "id": "pd-20261214-30196198",
+      "title": "十年阅读推广 涵养浓郁书香（提升公共文化服务水平）",
+      "author": "宋朝军",
+      "publishedAt": "2026-12-14",
+      "edition": "10",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/14/content_30196198.html",
+      "tags": [
+        "全民阅读",
+        "乡村教育",
+        "代际传承"
+      ],
+      "summary": "记者报道甘肃泾川县十年推广阅读：2016年县教育局组织以中小学教师为主的志愿者开展广场阅读，教师吕改秀、其学生吕婷、吕婷的学生赵莉莉三代人先后参与；2023年起的泾水读书会3年超1000人次参与，2025年全县阅读活动超200场次。当地要求公用经费5%以上用于购书，把阅读推广纳入学校考核和教师成长档案，200多个建制村都建起农家书屋。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-14T07:49:05+08:00",
+      "checkedAt": "2026-12-14T07:49:37+08:00"
+    },
     {
       "id": "pd-20261213-30196101",
       "title": "“过日子课”缘何“圈粉”大学生（教育时评）",
