@@ -1,8 +1,92 @@
 {
   "kind": "qingjin-people-materials",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T07:49:43+08:00",
+  "generatedAt": "2026-12-15T07:51:13+08:00",
   "items": [
+    {
+      "id": "pd-20261215-30196557",
+      "title": "“放心，我们在这儿”（在现场）",
+      "author": "徐红梅、王锦涛、曾亦辰、何彪、田豆豆、张文、秦瑞杰、焦思雨",
+      "publishedAt": "2026-12-15",
+      "edition": "04",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/15/content_30196557.html",
+      "tags": [
+        "抗震救灾",
+        "医者担当",
+        "责任与温暖"
+      ],
+      "summary": "记者现场报道地震救灾：12月14日晚，靖远县人民医院医生杨海龙在甘肃会宁县柳家岔村卫生室临时医疗点接诊受伤群众，为伤者检查、清创包扎并安排转运，忙到顾不上统计接诊人数。宁夏西吉县红庄村各小组第一时间挨户寻人、组织转移，中午搭起救援帐篷发放饮用水和食品，受灾群众随后被转移安置到县城，以确保入夜不受冻。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-15T07:50:41+08:00",
+      "checkedAt": "2026-12-15T07:51:05+08:00"
+    },
+    {
+      "id": "pd-20261215-30196572",
+      "title": "“深海勇士”号完成第1000次下潜",
+      "author": "董泽扬",
+      "publishedAt": "2026-12-15",
+      "edition": "07",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/15/content_30196572.html",
+      "tags": [
+        "科技创新",
+        "深海探索",
+        "开放共享"
+      ],
+      "summary": "记者报道：中国科学院深海科学与工程研究所12月14日发布年度进展。2026年度深海勇士号完成113个潜次、平均下潜深度2266.6米，奋斗者号完成122个潜次、平均下潜深度5237米。深海勇士号自2017年入海试验以来累计下潜1000次，已有108家单位、458名科研人员搭乘开展深海观测与作业；奋斗者号自2020年以来累计下潜575次。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-15T07:50:30+08:00",
+      "checkedAt": "2026-12-15T07:51:05+08:00"
+    },
+    {
+      "id": "pd-20261215-30196581",
+      "title": "将雪山的故事“译”给你听（中国道路中国梦·青春为中国式现代化挺膺担当67）",
+      "author": "阿力·玉素甫",
+      "publishedAt": "2026-12-15",
+      "edition": "09",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/15/content_30196581.html",
+      "tags": [
+        "青年担当",
+        "返乡奉献",
+        "文化传播"
+      ],
+      "summary": "新疆阿勒泰市委组织部干部自述：英语口译专业硕士毕业后回到家乡阿勒泰工作。曾随护边员海依那尔骑马巡边，对方每周至少巡边3趟，作者把经历写成稿件发在本地公众号；还参与用直播介绍边境服务站和守边人。文中记述一名牧民大姐首次登台用普通话表演，作者认为翻译的价值在于搭建理解之桥，把家乡真实的故事讲给更多人。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-15T07:50:35+08:00",
+      "checkedAt": "2026-12-15T07:51:05+08:00"
+    },
+    {
+      "id": "pd-20261215-30196589",
+      "title": "千年茶香沁古村（大国小村）",
+      "author": "李茂颖、张驰",
+      "publishedAt": "2026-12-15",
+      "edition": "10",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/15/content_30196589.html",
+      "tags": [
+        "文化遗产",
+        "生态智慧",
+        "乡村振兴"
+      ],
+      "summary": "记者报道云南普洱澜沧县芒景村：村子位于景迈千年万亩古茶园核心地带，布朗族人家占九成以上，12月10日入选联合国世界旅游组织最佳旅游乡村。先民探索出林下茶种植技术，村规民约很早就禁止使用化肥农药和毁灭性采摘。2023年景迈山古茶林文化景观列入世界遗产名录。村民叁文2024年开设非遗工坊让游客体验制茶；到2025年底全村经济总收入近两亿元。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-15T07:50:38+08:00",
+      "checkedAt": "2026-12-15T07:51:05+08:00"
+    },
     {
       "id": "pd-20261214-30196134",
       "title": "用好海洋这个药物创新的资源宝库（“咖”说科技）",
