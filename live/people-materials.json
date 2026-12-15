@@ -1,8 +1,92 @@
 {
   "kind": "qingjin-people-materials",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T07:51:13+08:00",
+  "generatedAt": "2026-12-16T07:43:50+08:00",
   "items": [
+    {
+      "id": "pd-20261216-30196782",
+      "title": "山西定制“全科人才”支持基层文保",
+      "author": "刘鑫焱",
+      "publishedAt": "2026-12-16",
+      "edition": "13",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/16/content_30196782.html",
+      "tags": [
+        "文物保护",
+        "基层人才",
+        "文化传承"
+      ],
+      "summary": "记者报道：山西文物全科定向培养模式迎来首批112名毕业生，已全部赴全省各县域文博岗位。山西现存不可移动文物53875处；2022年5月山西印发相关实施办法，委托山西大学考古文博学院培养，实行定向招生、免费培养、定向分配、带编入岗。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-16T07:43:00+08:00",
+      "checkedAt": "2026-12-16T07:43:44+08:00"
+    },
+    {
+      "id": "pd-20261216-30196794",
+      "title": "这座印染园区污水“零直排”（产经新动态）",
+      "author": "王伟健",
+      "publishedAt": "2026-12-16",
+      "edition": "18",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/16/content_30196794.html",
+      "tags": [
+        "绿色转型",
+        "生态环保",
+        "循环经济"
+      ],
+      "summary": "记者报道：苏州吴江盛泽镇纺织循环经济产业园将周边28家印染企业分批迁入，2026年9月首批项目投产。废水经集中预处理与污水厂处理，部分回用于车间，尾水再经生态湿地净化12小时后排放；印染污泥掺煤焚烧供热。园区设计污水处理能力每日10.64万吨，污泥再利用能力每年约11万吨。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-16T07:43:00+08:00",
+      "checkedAt": "2026-12-16T07:43:44+08:00"
+    },
+    {
+      "id": "pd-20261216-30196806",
+      "title": "公交专用道里的精细治理（人民时评）",
+      "author": "韩鑫",
+      "publishedAt": "2026-12-16",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/16/content_30196806.html",
+      "tags": [
+        "城市治理",
+        "精细化",
+        "公共资源"
+      ],
+      "summary": "人民时评：上海相关部门表示将对客流萎缩、闲置率较高的公交专用道探索建立退出机制。文章列举北京优化专用道使用时间后相关道路通行效率提升20%，济南调整运行时段后平峰公交通行效率提升约35%，郑州推出首条与快速公交共用的多乘员车道；认为城市路权再平衡不能一刀切，应随需求动态调整。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-16T07:43:00+08:00",
+      "checkedAt": "2026-12-16T07:43:44+08:00"
+    },
+    {
+      "id": "pd-20261216-30196809",
+      "title": "AI创作不能乱改经典（纵横）",
+      "author": "王海宁",
+      "publishedAt": "2026-12-16",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/16/content_30196809.html",
+      "tags": [
+        "人工智能",
+        "经典传承",
+        "文化敬畏"
+      ],
+      "summary": "短评（摘编自《辽宁日报》）：一部魔改《红楼梦》的AI短剧情节离谱，角色形象与1987年版电视剧演员极其相似，薛宝钗扮演者张莉声明从未授权，该剧被投诉后下架。作者认为用AI创作不应为低俗爽点亵渎经典，AI技术应成为传播经典的助力者而非毁坏者。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-16T07:43:00+08:00",
+      "checkedAt": "2026-12-16T07:43:44+08:00"
+    },
     {
       "id": "pd-20261215-30196557",
       "title": "“放心，我们在这儿”（在现场）",
