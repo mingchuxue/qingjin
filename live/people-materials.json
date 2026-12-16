@@ -1,8 +1,92 @@
 {
   "kind": "qingjin-people-materials",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T07:43:50+08:00",
+  "generatedAt": "2026-12-17T07:46:51+08:00",
   "items": [
+    {
+      "id": "pd-20261217-30197110",
+      "title": "流量再热，也要看见劳动者的冷暖（民生观）",
+      "author": "孔垂斌",
+      "publishedAt": "2026-12-17",
+      "edition": "13",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/17/content_30197110.html",
+      "tags": [
+        "劳动者权益",
+        "共情",
+        "企业责任"
+      ],
+      "summary": "评论：某连锁奶茶品牌上架“苹果糖”后，店员缺少培训、熬糖易烫伤且订单激增，引发网友关切；文章还列举网友关心沈阳保洁大叔拍广告是否获报酬等事例。作者认为企业应把操作风险、劳动强度纳入评估，做好培训，并把流量带来的额外工作量纳入薪酬考量。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-17T07:48:00+08:00",
+      "checkedAt": "2026-12-17T07:52:00+08:00"
+    },
+    {
+      "id": "pd-20261217-30197175",
+      "title": "美好的生活，应有美的模样（金台随笔）",
+      "author": "程诚",
+      "publishedAt": "2026-12-17",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/17/content_30197175.html",
+      "tags": [
+        "审美",
+        "美育",
+        "城市文化"
+      ],
+      "summary": "随笔：作者由公共场所AI生成广告粗劣怪异谈起，列举北京大栅栏老字号牌匾、成都春熙路裸眼3D熊猫大屏等商业景观，认为美具有溢出效应并能涵养心性，城市是没有围墙的美育课堂；技术可以帮助人创造美，却不能代替人判断什么是美。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-17T07:48:00+08:00",
+      "checkedAt": "2026-12-17T07:52:00+08:00"
+    },
+    {
+      "id": "pd-20261217-30197179",
+      "title": "AI时代更需要共同阅读（人民锐评）",
+      "author": "罗振宇",
+      "publishedAt": "2026-12-17",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/17/content_30197179.html",
+      "tags": [
+        "阅读",
+        "人工智能",
+        "文化认同"
+      ],
+      "summary": "评论（摘编自“人民锐评”微信公众号）：作者认为共同阅读帮助社会形成共同的知识基础、文化记忆和情感连接；正式出版有专业把关机制，AI参与生成的作品经审视打磨与质量把关后同样可成为阅读对象。文章提及《全民阅读促进条例》自2026年2月1日起施行。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-17T07:48:00+08:00",
+      "checkedAt": "2026-12-17T07:52:00+08:00"
+    },
+    {
+      "id": "pd-20261217-30197199",
+      "title": "大雪封山前，他们将变压器扛上泰山",
+      "author": "肖家鑫、李蕊",
+      "publishedAt": "2026-12-17",
+      "edition": "07",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/17/content_30197199.html",
+      "tags": [
+        "挑山工",
+        "劳动精神",
+        "坚韧担当"
+      ],
+      "summary": "记者报道：泰山龙门坊至南天门盘道狭窄陡峭，大型机械无法作业，60余名挑山工赶在大雪封山前合力分段抬运一台岱顶供电保障用的大型变压器。普通游客空手到天街约需一小时，挑山工抬设备走了数小时，下午三四点才抵达；途中不少游客主动搭手。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-17T07:48:00+08:00",
+      "checkedAt": "2026-12-17T07:52:00+08:00"
+    },
     {
       "id": "pd-20261216-30196782",
       "title": "山西定制“全科人才”支持基层文保",
