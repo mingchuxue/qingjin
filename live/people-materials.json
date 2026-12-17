@@ -1,8 +1,92 @@
 {
   "kind": "qingjin-people-materials",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T07:46:51+08:00",
+  "generatedAt": "2026-12-18T07:44:36+08:00",
   "items": [
+    {
+      "id": "pd-20261218-30197464",
+      "title": "微光汇聚，照亮更多人前行的路（枝叶关情）",
+      "author": "李炜梅（姜晓丹采访整理）",
+      "publishedAt": "2026-12-18",
+      "edition": "17",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/18/content_30197464.html",
+      "tags": [
+        "助残公益",
+        "善意传递",
+        "普通人担当"
+      ],
+      "summary": "人物自述：自幼视力受损的广东省中山市盲人协会主席李炜梅，依托按摩诊所和培训基地免费教视障人士按摩手艺与生活技能，帮助失明姑娘小关考入高中，组建残障人士“圆梦乐队”助力成员走出自闭，并配合市残联对接交警部门推动路口安装有声红绿灯。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-18T07:43:38+08:00",
+      "checkedAt": "2026-12-18T07:44:25+08:00"
+    },
+    {
+      "id": "pd-20261218-30197472",
+      "title": "爱因斯坦怎样回顾一生？（书里书外）",
+      "author": "方在庆",
+      "publishedAt": "2026-12-18",
+      "edition": "20",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/18/content_30197472.html",
+      "tags": [
+        "科学精神",
+        "深度阅读",
+        "思想成长"
+      ],
+      "summary": "书评：作者评介以爱因斯坦晚年《自传札记》为主要文本的《爱因斯坦自白：思想自传与科学思考》。文章介绍爱因斯坦认为科学进步的关键在于重构基本概念而非堆积事实，强调直觉与音乐经验对科学发现的启发，并指出在碎片化阅读时代，沉心进入思维过程有助于思想生长。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-18T07:43:41+08:00",
+      "checkedAt": "2026-12-18T07:44:25+08:00"
+    },
+    {
+      "id": "pd-20261218-30197506",
+      "title": "小巷公交何以暖人心（现场评论）",
+      "author": "武卫政",
+      "publishedAt": "2026-12-18",
+      "edition": "05",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/18/content_30197506.html",
+      "tags": [
+        "城市治理",
+        "民生温度",
+        "细致服务"
+      ],
+      "summary": "现场评论：天津河东区中山门首条微循环小巷公交316路运行3年，串起8个社区、服务近5万居民，日均客流2500余人次。文章还列举杭州地铁站“5分钟巴士”、重庆渝中区短线公交、德阳低地板新能源公交及厦门97路驾驶员交接便民信息等做法，指出公共服务贵在细微处用心。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-18T07:43:34+08:00",
+      "checkedAt": "2026-12-18T07:44:25+08:00"
+    },
+    {
+      "id": "pd-20261218-30197520",
+      "title": "决不能让诈捐透支善意（民生观）",
+      "author": "白真智",
+      "publishedAt": "2026-12-18",
+      "edition": "07",
+      "source": "人民日报",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/18/content_30197520.html",
+      "tags": [
+        "诚信底线",
+        "社会信任",
+        "公益善意"
+      ],
+      "summary": "评论：甘肃会宁县地震后，某博主发帖称向甘肃省红十字会捐款100万元并附截图，经核实实际到账0.1元；文章还提及福建莆田10万元不实捐款等案例。作者指出诈捐透支社会善意与信任，慈善法第四十一条明确公开承诺捐赠具法律约束力，伪造凭证的博主宋某某已被行政拘留。",
+      "summaryKind": "事实摘要（非原文）",
+      "reviewStatus": "official-page-read",
+      "sourceStatus": "available-at-check",
+      "rights": "link-and-summary-only",
+      "fetchedAt": "2026-12-18T07:43:35+08:00",
+      "checkedAt": "2026-12-18T07:44:25+08:00"
+    },
     {
       "id": "pd-20261217-30197110",
       "title": "流量再热，也要看见劳动者的冷暖（民生观）",
